@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 type FAQItem = {
   question: string;
@@ -26,62 +27,63 @@ export function FAQSection({
   title = "Product & Account Help",
   subtitle = "Frequently Asked Questions",
   description = "Get instant answers to the most common questions about your account, product setup, and updates.",
-  buttonLabel = "Browse All FAQs →",
+  buttonLabel = "Browse All FAQs",
   buttonHref,
   onButtonClick,
   faqsLeft,
   faqsRight,
   className,
 }: FAQSectionProps) {
-  return (
-    <section className={cn("w-full max-w-5xl mx-auto py-12 px-4 bg-[#F9F9F9]", className)}>
-      {/* Header */}
-      <div className="text-center mb-10">
-        <p className="text-sm text-muted-foreground font-medium tracking-wide mb-2">
-          {subtitle}
-        </p>
-        <h2 className="text-3xl md:text-4xl font-semibold mb-3">
-          {title}
-        </h2>
-        <p className="text-muted-foreground max-w-xl mx-auto mb-6">
-          {description}
-        </p>
-        {buttonHref ? (
-          <Link to={buttonHref}>
-            <Button className="rounded-full bg-gradient-to-r from-[#D87027] to-[#D87027] hover:from-[#D87027]/90 hover:to-[#D87027]/90 text-white font-bold shadow-lg shadow-[#D87027]/30 border border-[#D87027]/20">
-              {buttonLabel}
-            </Button>
-          </Link>
-        ) : (
-          <Button className="rounded-full bg-gradient-to-r from-[#D87027] to-[#D87027] hover:from-[#D87027]/90 hover:to-[#D87027]/90 text-white font-bold shadow-lg shadow-[#D87027]/30 border border-[#D87027]/20" onClick={onButtonClick}>
-            {buttonLabel}
-          </Button>
-        )}
-      </div>
+  const linkClass =
+    "h-12 gap-2 rounded-[10px] border border-brand-blue bg-white px-6 text-base font-semibold text-brand-blue shadow-none hover:bg-brand-blue hover:text-white";
 
-      {/* FAQs */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-        {[faqsLeft, faqsRight].map((faqColumn, columnIndex) => (
-          <Accordion
-            key={columnIndex}
-            type="single"
-            collapsible
-            className="space-y-4"
-          >
-            {faqColumn.map((faq, i) => (
-              <AccordionItem key={i} value={`item-${columnIndex}-${i}`}>
-                <AccordionTrigger className="text-base font-medium">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground leading-relaxed">
-                  <div className="min-h-[40px] transition-all duration-200 ease-in-out">
+  return (
+    <section className={cn("brand-section w-full bg-brand-soft font-inter text-brand-ink", className)}>
+      <div className="brand-container">
+        {/* Header */}
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <span className="brand-eyebrow">{subtitle}</span>
+          <h2 className="brand-h2 mt-4">{title}</h2>
+          <p className="brand-lead mx-auto mt-4 max-w-xl">{description}</p>
+        </div>
+
+        {/* FAQs */}
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 text-left md:grid-cols-2 md:gap-6">
+          {[faqsLeft, faqsRight].map((faqColumn, columnIndex) => (
+            <Accordion key={columnIndex} type="single" collapsible className="space-y-4">
+              {faqColumn.map((faq, i) => (
+                <AccordionItem
+                  key={i}
+                  value={`item-${columnIndex}-${i}`}
+                  className="rounded-xl border border-brand-line bg-white px-5 data-[state=open]:border-brand-blue/40"
+                >
+                  <AccordionTrigger className="py-4 text-left text-base font-semibold text-brand-ink hover:no-underline">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-4 text-[15px] leading-[1.5] text-brand-muted">
                     {faq.answer}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        ))}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          {buttonHref ? (
+            <Button asChild className={linkClass}>
+              <Link to={buttonHref}>
+                {buttonLabel}
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+          ) : (
+            <Button className={linkClass} onClick={onButtonClick}>
+              {buttonLabel}
+              <ArrowRight className="h-5 w-5" />
+            </Button>
+          )}
+        </div>
       </div>
     </section>
   );

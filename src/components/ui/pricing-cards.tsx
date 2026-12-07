@@ -1,5 +1,4 @@
 import { Check, MoveRight, PhoneCall, Loader2, CircleCheckBig, CirclePlus, Plus, X } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -78,12 +77,13 @@ function buildPricingCards(plans: PlanItem[]) {
       buttonText: isEnterprise ? "Book a meeting" : "Sign up today",
       buttonVariant: (isPro || isCenter ? "default" : "outline") as "default" | "outline",
       buttonIcon: isEnterprise ? <PhoneCall className="w-4 h-4" /> : <MoveRight className="w-4 h-4" />,
+      isFeatured: isPro || isCenter,
       cardClassName: isPro || isCenter
-        ? "w-full shadow-2xl rounded-md bg-gradient-to-br from-amber-50 to-orange-100 border-amber-300"
-        : "w-full rounded-md",
+        ? "relative w-full rounded-[14px] border-2 border-brand-blue bg-white shadow-[0_24px_48px_-24px_rgba(7,88,199,0.45)]"
+        : "relative w-full rounded-[14px] border border-brand-line bg-white shadow-none",
       buttonClassName: isPro || isCenter
-        ? "gap-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-semibold"
-        : "gap-4",
+        ? "h-12 gap-2 rounded-[10px] border-0 bg-brand-orange-dark text-base font-semibold text-white hover:bg-brand-orange-darker"
+        : "h-12 gap-2 rounded-[10px] border border-brand-blue bg-white text-base font-semibold text-brand-blue shadow-none hover:bg-brand-blue hover:text-white",
     };
   });
 
@@ -190,8 +190,8 @@ function Pricing() {
   };
 
   return (
-    <div className="w-full py-20 lg:py-40">
-      <div className="container mx-auto">
+    <div className="brand-section w-full font-inter text-brand-ink">
+      <div className="brand-container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -203,24 +203,24 @@ function Pricing() {
           }}
           className="flex text-center justify-center items-center gap-4 flex-col"
         >
-          <Badge className="bg-gradient-to-r from-[#D87027] to-[#D87027] text-white border-[#D87027] shadow-lg shadow-[#D87027]/30 px-4 py-2 text-sm font-medium">Pricing</Badge>
+          <span className="brand-eyebrow">Pricing</span>
           <div className="flex gap-2 flex-col">
-            <h2 className="text-3xl md:text-5xl tracking-tighter max-w-xl text-center font-regular">
+            <h2 className="brand-h2 max-w-2xl text-center">
               Affordable Plans for Every Retail Store
             </h2>
-            <p className="text-lg leading-relaxed tracking-tight text-muted-foreground max-w-xl text-center">
+            <p className="brand-lead max-w-xl text-center">
               Choose a plan that fits your business size—software + hardware bundles available.
             </p>
           </div>
 
           {/* Billing Toggle */}
-          <div className="flex items-center gap-3 bg-muted/60 rounded-full p-1">
+          <div className="flex items-center gap-1 rounded-full border border-brand-line bg-white p-1">
             <button
               onClick={() => setIsYearly(false)}
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
                 !isYearly
-                  ? "bg-white dark:bg-foreground/10 text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-brand-navy text-white shadow-sm"
+                  : "text-brand-muted hover:text-brand-ink"
               }`}
             >
               Monthly
@@ -229,8 +229,8 @@ function Pricing() {
               onClick={() => setIsYearly(true)}
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${
                 isYearly
-                  ? "bg-white dark:bg-foreground/10 text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-brand-navy text-white shadow-sm"
+                  : "text-brand-muted hover:text-brand-ink"
               }`}
             >
               Yearly
@@ -311,21 +311,26 @@ function Pricing() {
                     }}
                   >
                     <Card className={card.cardClassName}>
+                      {card.isFeatured && (
+                        <span className="absolute -top-3 left-6 rounded-full bg-brand-blue px-3 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-white">
+                          Recommended
+                        </span>
+                      )}
                       <CardHeader>
                         <CardTitle>
-                          <span className="flex flex-row gap-4 items-center font-normal">
+                          <span className="flex flex-row gap-3 items-center text-xl font-bold text-brand-ink">
                             {card.title}
                           </span>
                         </CardTitle>
-                        <CardDescription>
+                        <CardDescription className="text-brand-muted">
                           {card.description}
                         </CardDescription>
                       </CardHeader>
                       <CardContent>
                         <div className="flex flex-col gap-8 justify-start">
                           <p className="flex flex-row items-center gap-2 text-xl">
-                            <span className="text-4xl">{displayPrice}</span>
-                            <span className="text-sm text-muted-foreground">
+                            <span className="text-4xl font-extrabold tracking-tight text-brand-ink">{displayPrice}</span>
+                            <span className="text-sm text-brand-muted">
                               {" "}
                               {displayPeriod}
                             </span>
@@ -333,10 +338,10 @@ function Pricing() {
                           <div className="flex flex-col gap-4 justify-start">
                             {card.features.map((feature, featureIndex) => (
                               <div key={featureIndex} className="flex flex-row gap-4">
-                                <Check className="w-4 h-4 mt-2 text-primary" />
+                                <Check className="w-4 h-4 mt-1 shrink-0 text-brand-blue" strokeWidth={3} />
                                 <div className="flex flex-col">
-                                  <p>{feature.title}</p>
-                                  <p className="text-muted-foreground text-sm">
+                                  <p className="font-medium text-brand-ink">{feature.title}</p>
+                                  <p className="text-brand-muted text-sm">
                                     {feature.description}
                                   </p>
                                 </div>
@@ -378,7 +383,7 @@ function Pricing() {
                                         {included ? (
                                           <CircleCheckBig className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                                         ) : active ? (
-                                          <CircleCheckBig className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                                          <CircleCheckBig className="h-4 w-4 shrink-0 text-brand-blue" />
                                         ) : (
                                           <CirclePlus className="h-4 w-4 shrink-0 text-muted-foreground" />
                                         )}
@@ -397,7 +402,7 @@ function Pricing() {
                                             onClick={() => handleToggleAddon(cardIndex, addon._id)}
                                             className={`inline-flex items-center justify-center rounded-full w-5 h-5 transition-colors ${
                                               toggled
-                                                ? "bg-amber-500 text-white"
+                                                ? "bg-brand-blue text-white"
                                                 : "bg-muted text-muted-foreground hover:bg-accent"
                                             }`}
                                           >
@@ -439,7 +444,7 @@ function Pricing() {
                                                   }
                                                   className={`flex w-full items-center justify-between rounded-md border px-2.5 py-1.5 text-xs text-left transition-colors ${
                                                     isSelected
-                                                      ? "border-amber-400 bg-amber-100/60 dark:bg-amber-900/20"
+                                                      ? "border-brand-blue bg-brand-blue/5"
                                                       : "border-border bg-background hover:bg-accent"
                                                   }`}
                                                 >
@@ -447,7 +452,7 @@ function Pricing() {
                                                     {getHardwareKitDisplayName(kit)}
                                                   </span>
                                                   {isSelected && (
-                                                    <CircleCheckBig className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400 ml-2" />
+                                                    <CircleCheckBig className="h-3.5 w-3.5 shrink-0 text-brand-blue ml-2" />
                                                   )}
                                                 </button>
                                               );

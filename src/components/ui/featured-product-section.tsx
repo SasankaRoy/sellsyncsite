@@ -24,7 +24,13 @@ interface Product {
   price?: string;
 }
 
-const FeaturedProductSection: React.FC = () => {
+interface FeaturedProductSectionProps {
+  /** "brand" = redesigned landing-page look; "default" keeps the original styling used on other pages. */
+  variant?: "default" | "brand";
+}
+
+const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({ variant = "default" }) => {
+  const isBrand = variant === "brand";
   const navigate = useNavigate();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -196,12 +202,21 @@ const FeaturedProductSection: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-[#FEFEFF] font-sans relative min-h-screen flex items-center">
+    <div className={isBrand ? "w-full bg-white font-inter relative" : "w-full bg-[#FEFEFF] font-sans relative min-h-screen flex items-center"}>
 
       {/* Main Grid Container */}
-      <div className="w-full px-6 py-12 lg:px-12 flex flex-col items-center">
+      <div className={isBrand ? "brand-container brand-section flex flex-col items-center" : "w-full px-6 py-12 lg:px-12 flex flex-col items-center"}>
 
         {/* Section Header */}
+        {isBrand ? (
+          <div className="text-center mb-12 md:mb-16 max-w-3xl mx-auto">
+            <span className="brand-eyebrow">Products</span>
+            <h2 className="brand-h2 mt-4">A Complete POS System, Including Accessories</h2>
+            <p className="brand-lead mt-4 mx-auto max-w-2xl">
+              Retail-grade hardware built to work with SellSync software from day one.
+            </p>
+          </div>
+        ) : (
         <div className="text-center mb-12 max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
             Get a Comprehensive POS System <br className="hidden md:block" />
@@ -209,8 +224,9 @@ const FeaturedProductSection: React.FC = () => {
             With Our Hardware
           </h2>
         </div>
+        )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 h-full w-full">
+        <div className={isBrand ? "brand-rail w-full sm:grid-cols-2 lg:grid-cols-3" : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 h-full w-full"}>
           {products.map((product) => (
             <ProductCard
               key={product.id}
@@ -219,6 +235,7 @@ const FeaturedProductSection: React.FC = () => {
               onQuantityChange={(qty) => handleQuantityChange(product.id, qty)}
               onViewDetails={() => handleViewDetails(product)}
               onContactClick={() => handleContactClick(product)}
+              isBrand={isBrand}
             />
           ))}
         </div>
@@ -301,7 +318,10 @@ const FeaturedProductSection: React.FC = () => {
       {/* Floating Action Button (Bottom Right) */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="fixed bottom-8 right-8 bg-[#D87027] hover:bg-[#c26522] text-white p-3 rounded shadow-lg transition-colors z-50"
+        className={isBrand
+          ? "fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-[10px] bg-brand-navy text-white shadow-lg transition-colors hover:bg-brand-blue"
+          : "fixed bottom-8 right-8 bg-[#D87027] hover:bg-[#c26522] text-white p-3 rounded shadow-lg transition-colors z-50"}
+        aria-label="Back to top"
       >
         <ChevronUp size={20} strokeWidth={3} />
       </button>
@@ -318,8 +338,47 @@ const ProductCard: React.FC<{
   quantity: number,
   onQuantityChange: (qty: number) => void,
   onViewDetails: () => void,
-  onContactClick: () => void
-}> = ({ product, quantity, onQuantityChange, onViewDetails, onContactClick }) => {
+  onContactClick: () => void,
+  isBrand?: boolean
+}> = ({ product, quantity, onQuantityChange, onViewDetails, onContactClick, isBrand }) => {
+  if (isBrand) {
+    return (
+      <article
+        id={`product-${product.id}`}
+        className="brand-card flex h-full flex-col p-5 sm:p-6 transition-shadow duration-200 hover:shadow-[0_12px_32px_-12px_rgba(7,28,53,0.25)]"
+      >
+        <div className="mb-6 flex h-48 w-full items-center sm:h-56 justify-center gap-1 rounded-[10px] bg-brand-soft p-4">
+          {product.id === 1 ? (
+            product.images.slice(0, 2).map((img: string, i: number) => (
+              <img key={i} src={img} alt={`${product.title} ${i + 1}`} loading="lazy" className="max-h-full max-w-[55%] object-contain" />
+            ))
+          ) : (
+            <img src={product.images[0]} alt={product.title} loading="lazy" className="max-h-full max-w-full object-contain" />
+          )}
+        </div>
+        <h3 className="text-lg font-semibold leading-snug text-brand-ink">{product.title}</h3>
+        <p className="mt-2 flex-grow text-[15px] leading-[1.5] text-brand-muted">{product.description}</p>
+        <div className="mt-6 flex w-full items-center gap-3">
+          <label className="sr-only" htmlFor={`qty-${product.id}`}>Quantity</label>
+          <input
+            id={`qty-${product.id}`}
+            type="number"
+            min="1"
+            value={quantity}
+            onChange={(e) => onQuantityChange(parseInt(e.target.value) || 1)}
+            className="h-12 w-16 rounded-[10px] border border-brand-line bg-white px-3 text-center text-base text-brand-ink focus:border-brand-blue focus:outline-none"
+          />
+          <button
+            onClick={onViewDetails}
+            className="flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-brand-blue bg-white px-4 text-[15px] sm:text-base font-semibold text-brand-blue transition-colors hover:bg-brand-blue hover:text-white"
+          >
+            View Details <ArrowRight size={18} />
+          </button>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <div className="col-xs-12 col-sm-6 col-lg-4 col-xl-4 h-full w-full">
       <div className="hard-box bg-white rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-12 flex flex-col items-center text-center h-full min-h-[500px] border border-gray-200 hover:border-gray-300 transition-all duration-300" id={`product-${product.id}`}>

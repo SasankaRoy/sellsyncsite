@@ -147,6 +147,54 @@
 
 @layer components {
 
+  /* ---------- SellSync brand system (landing page) ---------- */
+  .brand-container {
+    @apply mx-auto w-full max-w-[1760px] px-4 sm:px-6 lg:px-8 2xl:px-10;
+  }
+
+  /* Card list: swipeable row on phones, grid from sm up (set sm:grid-cols-* alongside). */
+  .brand-rail {
+    @apply -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0;
+    scrollbar-width: none;
+  }
+
+  .brand-rail::-webkit-scrollbar,
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .brand-rail > * {
+    @apply w-[84%] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none;
+  }
+
+  .brand-section {
+    @apply py-16 md:py-24;
+  }
+
+  .brand-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-brand-blue;
+  }
+
+  .brand-h2 {
+    @apply text-[28px] font-bold leading-[1.2] tracking-tight text-brand-ink md:text-[40px];
+  }
+
+  .brand-lead {
+    @apply text-base leading-[1.5] text-brand-muted md:text-lg;
+  }
+
+  .brand-card {
+    @apply rounded-xl border border-brand-line bg-white;
+  }
+
+  .brand-icon-tile {
+    @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-brand-blue/10 text-brand-blue;
+  }
+
   /* Professional card styles */
   .card-hover {
     @apply transition-all duration-300 ease-out;

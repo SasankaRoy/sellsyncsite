@@ -36,7 +36,8 @@ import {
   Bike,
   Palette,
 } from "lucide-react"
-import { Button as MovingBorderButton } from "@/components/ui/moving-border"
+import { ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 // Industry images - POS system and store related
 const INDUSTRY_IMAGES = [
@@ -110,55 +111,49 @@ const MODAL_CATEGORIES = [
 
 export const RetailStoreDemo = () => {
   return (
-    <section className="bg-[#F9F9F9]">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-8 py-4 md:grid-cols-2">
+    <section className="brand-section bg-brand-soft font-inter">
+      <div className="brand-container grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <ContainerStagger>
-          <ContainerAnimated className="mb-4 block text-sm font-medium text-[#D87027] md:text-base uppercase tracking-widest">
-            Industries We Serve
+          <ContainerAnimated>
+            <span className="brand-eyebrow">Industries we serve</span>
           </ContainerAnimated>
-          <ContainerAnimated className="text-4xl font-bold md:text-[2.4rem] tracking-tight text-slate-900">
-            Built for Every Type of Retail Store
+          <ContainerAnimated>
+            <h2 className="brand-h2 mt-4">Built for Every Type of Retail Store</h2>
           </ContainerAnimated>
-          <ContainerAnimated className="my-4 text-base text-slate-600 md:my-6 md:text-lg leading-relaxed">
-            SellSync is engineered for versatility, serving a wide range of industries with tailored POS solutions for every retail niche.
+          <ContainerAnimated>
+            <p className="brand-lead mt-4">
+              SellSync is engineered for versatility, serving a wide range of industries with tailored POS solutions for
+              every retail niche.
+            </p>
           </ContainerAnimated>
-          <ContainerAnimated className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-            {CATEGORIES.map((category, index) => {
+          <ContainerAnimated className="mt-8 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+            {CATEGORIES.map((category) => {
               const Icon = category.icon
               return (
-                <div key={index} className="flex items-center gap-2 min-w-0">
-                  <div className="p-1 rounded-lg flex-shrink-0">
-                    <Icon className="w-5 h-5 text-[#D87027]" />
-                  </div>
-                  <span className="text-slate-700 font-medium text-sm whitespace-normal">{category.name}</span>
+                <div key={category.name} className="flex min-w-0 items-center gap-2">
+                  <Icon className="h-5 w-5 shrink-0 text-brand-blue" />
+                  <span className="text-[15px] font-medium text-brand-ink">{category.name}</span>
                 </div>
               )
             })}
           </ContainerAnimated>
-          <ContainerAnimated className="flex flex-col gap-4 sm:flex-row">
+          <ContainerAnimated className="mt-8">
             <Dialog>
               <DialogTrigger asChild>
-                <div className="inline-block cursor-pointer">
-                  <MovingBorderButton
-                    borderRadius="1.75rem"
-                    containerClassName="h-10"
-                    className="bg-white dark:bg-slate-900 text-black dark:text-white border-neutral-200 dark:border-slate-800"
-                  >
-                    Learn More
-                  </MovingBorderButton>
-                </div>
+                <Button className="h-12 gap-2 rounded-[10px] border border-brand-blue bg-white px-6 text-base font-semibold text-brand-blue shadow-none hover:bg-brand-blue hover:text-white">
+                  View All Industries
+                  <ArrowRight className="h-5 w-5" />
+                </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-950">
+              <DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto rounded-[14px] bg-white font-inter">
                 <DialogHeader>
-                  <DialogTitle className="text-3xl font-bold text-center mb-8 text-slate-900 dark:text-white">Industries We Serve</DialogTitle>
+                  <DialogTitle className="mb-4 text-center text-3xl font-bold text-brand-ink">Industries We Serve</DialogTitle>
                 </DialogHeader>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-8 p-6">
-                  {MODAL_CATEGORIES.map((cat, idx) => (
-                    <div key={idx} className="space-y-1">
-                      <h3 className="text-xl font-bold text-[#D87027]">{cat.title}</h3>
-                      <p className="text-slate-600 dark:text-slate-300 italic leading-relaxed text-sm font-medium">
-                        {cat.items}
-                      </p>
+                <div className="grid grid-cols-1 gap-6 p-2 md:grid-cols-2 lg:grid-cols-3">
+                  {MODAL_CATEGORIES.map((cat) => (
+                    <div key={cat.title} className="rounded-xl border border-brand-line p-5">
+                      <h3 className="text-lg font-bold text-brand-blue">{cat.title}</h3>
+                      <p className="mt-1 text-sm leading-[1.5] text-brand-muted">{cat.items}</p>
                     </div>
                   ))}
                 </div>
@@ -169,13 +164,14 @@ export const RetailStoreDemo = () => {
 
         <GalleryGrid>
           {INDUSTRY_IMAGES.map((imageUrl, index) => (
-            <GalleryGridCell index={index} key={index}>
+            <GalleryGridCell index={index} key={index} className="shadow-[0_16px_40px_-16px_rgba(7,28,53,0.35)]">
               <img
-                className="size-full object-cover object-center hover:scale-105 transition-transform duration-300"
+                className="size-full object-cover object-center"
                 width="100%"
                 height="100%"
                 src={imageUrl}
-                alt={`Industry ${index + 1}`}
+                alt=""
+                loading="lazy"
               />
             </GalleryGridCell>
           ))}

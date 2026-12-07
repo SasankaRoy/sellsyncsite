@@ -14,7 +14,24 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        inter: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+      },
       colors: {
+        // SellSync brand palette (landing page redesign)
+        brand: {
+          navy: "#071C35",
+          "navy-2": "#0B2A4F",
+          blue: "#0758C7",
+          sky: "#159FD2",
+          orange: "#FF851B",
+          "orange-dark": "#B94700",
+          "orange-darker": "#9A3B00",
+          soft: "#F5F8FC",
+          ink: "#142033",
+          muted: "#4A5A70",
+          line: "#DCE5EF",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
