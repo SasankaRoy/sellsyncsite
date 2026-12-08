@@ -18,6 +18,11 @@ const FAQ = lazy(() => import("./pages/FAQ"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const DemoPage = lazy(() => import("./pages/DemoPage"));
 const HardwarePage = lazy(() => import("./pages/HardwarePage"));
+const ProductsPage = lazy(() => import("./pages/ProductsPage"));
+const FeaturesPage = lazy(() => import("./pages/FeaturesPage"));
+const IndustriesPage = lazy(() => import("./pages/IndustriesPage"));
+const PricingPage = lazy(() => import("./pages/PricingPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
@@ -40,6 +45,11 @@ const App = () => (
               </Route>
               <Route path="/demo" element={<DemoPage />} />
               <Route path="/hardware" element={<HardwarePage />} />
+              <Route path="/products" element={<ProductsPage />} />
+              <Route path="/features" element={<FeaturesPage />} />
+              <Route path="/industries" element={<IndustriesPage />} />
+              <Route path="/pricing" element={<PricingPage />} />
+              <Route path="/contact" element={<ContactPage />} />
               <Route path="/product/:id" element={<ProductDetailPage />} />
               <Route path="/" element={<Index />} />
               <Route path="/admin" element={<Admin />} />

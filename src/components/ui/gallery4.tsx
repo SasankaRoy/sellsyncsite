@@ -14,6 +14,8 @@ export interface Gallery4Props {
   title?: string;
   description?: string;
   items: Gallery4Item[];
+  /** Hide the eyebrow/title/description block (e.g. when the page hero already introduces it). */
+  showHeader?: boolean;
 }
 
 const data = [
@@ -68,10 +70,12 @@ const Gallery4 = ({
   title = "Case Studies",
   description = "Discover how leading companies and developers are leveraging modern web technologies to build exceptional digital experiences. These case studies showcase real-world applications and success stories.",
   items = data,
+  showHeader = true,
 }: Gallery4Props) => {
   return (
     <section className="brand-section bg-brand-soft font-inter">
       <div className="brand-container">
+        {showHeader && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,6 +87,7 @@ const Gallery4 = ({
           <h2 className="brand-h2 mt-4">{title}</h2>
           <p className="brand-lead mx-auto mt-4 max-w-2xl">{description}</p>
         </motion.div>
+        )}
 
         <div className="brand-rail sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item, index) => (

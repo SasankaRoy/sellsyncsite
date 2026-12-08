@@ -74,7 +74,7 @@ const CATEGORIES = [
   { name: "Art Supplies", icon: Palette },
 ]
 
-const MODAL_CATEGORIES = [
+export const MODAL_CATEGORIES = [
   {
     title: "Liquor",
     items: "Breweries & Craft Beer Dealers, Wine Shops, Liquor Stores, Alcohol + Tobacco Combo Stores, Distilleries, Tasting Rooms"

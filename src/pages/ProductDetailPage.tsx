@@ -177,7 +177,7 @@ const ProductDetailPage: React.FC = () => {
       <header className="fixed top-0 z-50 w-full border-b bg-white shadow-md border-gray-200 text-foreground transition-all duration-300 backdrop-blur-md supports-[backdrop-filter]:backdrop-blur-md">
         <div className="container flex h-20 sm:h-24 items-center justify-between px-3 sm:px-4 md:border-x md:border-gray-200">
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link to="/#hero" className="flex items-center space-x-1 sm:space-x-2">
+            <Link to="/" className="flex items-center space-x-1 sm:space-x-2">
               <img
                 src="/sellsynclogo.png"
                 alt="SellSync Logo"
@@ -190,7 +190,7 @@ const ProductDetailPage: React.FC = () => {
               item === "Contact" ? (
                 <Link
                   key={item}
-                  to="/#contact"
+                  to="/contact"
                   className="relative text-lg lg:text-xl font-bold transition-colors text-foreground hover:text-primary after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
                 >
                   {item}
@@ -198,7 +198,7 @@ const ProductDetailPage: React.FC = () => {
               ) : (
                 <button
                   key={item}
-                  onClick={() => navigate(`/#${item.toLowerCase()}`)}
+                  onClick={() => navigate(`/${item.toLowerCase()}`)}
                   className="relative text-lg lg:text-xl font-bold transition-colors text-foreground hover:text-primary after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
                 >
                   {item}
@@ -211,7 +211,7 @@ const ProductDetailPage: React.FC = () => {
               variant="outline"
               className="rounded-3xl font-bold text-base lg:text-xl"
             />
-            <Link to="/#contact">
+            <Link to="/contact">
               <Button className="rounded-3xl font-bold text-base lg:text-xl bg-gradient-to-r from-[#D87027] to-[#D87027] hover:from-[#D87027]/90 hover:to-[#D87027]/90 text-white shadow-lg shadow-[#D87027]/30 border border-[#D87027]/20">
                 Contact Us
               </Button>
@@ -252,7 +252,7 @@ const ProductDetailPage: React.FC = () => {
               <div key={index}>
                 {item === "Contact" ? (
                   <Link
-                    to="/#contact"
+                    to="/contact"
                     className="flex items-center justify-between rounded-3xl px-3 py-2 text-base sm:text-lg font-medium hover:bg-accent"
                     onClick={() => setIsMenuOpen(false)}
                   >
@@ -262,7 +262,7 @@ const ProductDetailPage: React.FC = () => {
                 ) : (
                   <button
                     onClick={() => {
-                      navigate(`/#${item.toLowerCase()}`);
+                      navigate(`/${item.toLowerCase()}`);
                       setIsMenuOpen(false);
                     }}
                     className="flex items-center justify-between rounded-3xl px-3 py-2 text-base sm:text-lg font-medium hover:bg-accent w-full text-left"
@@ -278,7 +278,7 @@ const ProductDetailPage: React.FC = () => {
                 variant="outline"
                 className="w-full rounded-3xl"
               />
-              <Link to="/#contact">
+              <Link to="/contact">
                 <Button className="w-full rounded-3xl bg-gradient-to-r from-[#D87027] to-[#D87027] hover:from-[#D87027]/90 hover:to-[#D87027]/90 text-white shadow-lg shadow-[#D87027]/30 border border-[#D87027]/20">Contact Us</Button>
               </Link>
             </div>
@@ -293,7 +293,7 @@ const ProductDetailPage: React.FC = () => {
           <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8">
             <Link to="/" className="hover:text-[#D87027]">Home</Link>
             <span>/</span>
-            <Link to="/#hardware" className="hover:text-[#D87027]">Hardware Catalog</Link>
+            <Link to="/hardware" className="hover:text-[#D87027]">Hardware Catalog</Link>
             <span>/</span>
             <span className="text-slate-900 font-medium">{currentProduct.title}</span>
           </nav>

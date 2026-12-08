@@ -50,26 +50,29 @@ export function Footer() {
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-white">Navigate</h3>
             <nav className="mt-3 sm:mt-4 flex flex-col space-y-2 text-xs sm:text-sm">
-              <a href="/#products" className="text-[#B8C7DA] hover:text-white transition-colors">
+              <Link to="/products" className="text-[#B8C7DA] hover:text-white transition-colors">
                 Products
-              </a>
-              <a href="/#hardware" className="text-[#B8C7DA] hover:text-white transition-colors">
+              </Link>
+              <Link to="/features" className="text-[#B8C7DA] hover:text-white transition-colors">
+                Features
+              </Link>
+              <Link to="/hardware" className="text-[#B8C7DA] hover:text-white transition-colors">
                 Hardware
-              </a>
-              <a href="/#pricing" className="text-[#B8C7DA] hover:text-white transition-colors">
+              </Link>
+              <Link to="/pricing" className="text-[#B8C7DA] hover:text-white transition-colors">
                 Pricing
-              </a>
-              <a href="/#industries" className="text-[#B8C7DA] hover:text-white transition-colors">
+              </Link>
+              <Link to="/industries" className="text-[#B8C7DA] hover:text-white transition-colors">
                 Industries
-              </a>
+              </Link>
             </nav>
           </div>
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-white">Support</h3>
             <nav className="mt-3 sm:mt-4 flex flex-col space-y-2 text-xs sm:text-sm">
-              <a href="/#contact" className="text-[#B8C7DA] hover:text-white transition-colors">
+              <Link to="/contact" className="text-[#B8C7DA] hover:text-white transition-colors">
                 Contact Us
-              </a>
+              </Link>
               <Link to="/faq" className="text-[#B8C7DA] hover:text-white transition-colors">
                 FAQ
               </Link>

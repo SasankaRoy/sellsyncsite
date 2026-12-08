@@ -98,7 +98,7 @@ interface SelectedPlanInfo {
   cardIndex: number;
 }
 
-function Pricing() {
+function Pricing({ showHeader = true }: { showHeader?: boolean } = {}) {
   const [isMobile, setIsMobile] = useState(false);
   const [isYearly, setIsYearly] = useState(false);
   const [signupModalOpen, setSignupModalOpen] = useState(false);
@@ -203,15 +203,19 @@ function Pricing() {
           }}
           className="flex text-center justify-center items-center gap-4 flex-col"
         >
-          <span className="brand-eyebrow">Pricing</span>
-          <div className="flex gap-2 flex-col">
-            <h2 className="brand-h2 max-w-2xl text-center">
-              Affordable Plans for Every Retail Store
-            </h2>
-            <p className="brand-lead max-w-xl text-center">
-              Choose a plan that fits your business size—software + hardware bundles available.
-            </p>
-          </div>
+          {showHeader && (
+            <>
+              <span className="brand-eyebrow">Pricing</span>
+              <div className="flex gap-2 flex-col">
+                <h2 className="brand-h2 max-w-2xl text-center">
+                  Affordable Plans for Every Retail Store
+                </h2>
+                <p className="brand-lead max-w-xl text-center">
+                  Choose a plan that fits your business size—software + hardware bundles available.
+                </p>
+              </div>
+            </>
+          )}
 
           {/* Billing Toggle */}
           <div className="flex items-center gap-1 rounded-full border border-brand-line bg-white p-1">

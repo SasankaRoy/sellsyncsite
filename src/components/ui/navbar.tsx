@@ -48,11 +48,12 @@ export function Navbar() {
   }
 
   const navItems = [
-    { label: "Products", href: "/#products" },
-    { label: "Hardware", href: "/#hardware" },
-    { label: "Pricing", href: "/#pricing" },
-    { label: "Industries", href: "/#industries" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Products", href: "/products" },
+    { label: "Features", href: "/features" },
+    { label: "Hardware", href: "/hardware" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Industries", href: "/industries" },
+    { label: "Contact", href: "/contact" },
   ]
 
   return (
