@@ -1,1 +1,20 @@
+# Short URLs from the SEO plan (keep in sync with src/lib/page-seo.ts)
+/pos-software /products 301
+/features/inventory /features/real-time-inventory 301
+/features/smart-ordering /features/purchase-ordering 301
+/payments /features/payment-processing 301
+/features/loyalty /features/loyalty-rewards 301
+/features/reporting /features/sales-profit-analytics 301
+/industries/smoke-shops /industries/smoke-vape-shops 301
+/industries/grocery /industries/grocery-stores 301
+/industries/specialty-retail /industries/general-retail 301
+/resources /blog 301
+
+/product/1 /product/sellsync-dual-screen-pos-terminal 301
+/product/3 /product/epson-omnilink-tm-m50ii-receipt-printer 301
+/product/4 /product/zebra-ds8178-cordless-barcode-scanner 301
+/product/5 /product/volcora-pos-cash-drawer 301
+/product/8 /product/zebra-zd411-barcode-printer 301
+/product/9 /product/epson-workforce-es-580w-document-scanner 301
+
 /* /index.html 200

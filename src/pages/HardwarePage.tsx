@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom"
 import { motion } from "framer-motion"
-import { ArrowRight, BadgeDollarSign, Fingerprint, Monitor, ScanLine, ShieldCheck } from "lucide-react"
+import { ArrowRight, BadgeDollarSign, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import FeaturedProductSection from "@/components/ui/featured-product-section"
 import { SiteLayout } from "@/components/site/site-layout"
 import { PageHero } from "@/components/site/page-hero"
 import { HardwareStage } from "@/components/site/page-visuals"
 import { SectionHeader } from "@/components/site/section-header"
-import { FinalCTA, HardwareKitSection } from "@/components/site/sections"
+import { FinalCTA } from "@/components/site/sections"
 import { ctaButton, outlineButton, reveal } from "@/components/site/brand"
 import { cn } from "@/lib/utils"
 
@@ -15,7 +15,7 @@ const DIFFERENCE = [
   {
     icon: BadgeDollarSign,
     title: "No Surprise Fees",
-    text: "With SellSync, there are no hidden fees or binding contracts. You're free to cancel anytime without incurring any charges.",
+    text: "With SellSync, there are no hidden fees or binding contracts. You're free to cancel your software plan anytime without cancellation fees.",
   },
   {
     icon: ShieldCheck,
@@ -35,28 +35,10 @@ const LEASE_OPTIONS = [
   },
 ]
 
-const DISPLAY_FEATURES = [
-  {
-    icon: ScanLine,
-    title: "2D Barcode Scanner",
-    text: "Easily scan licenses and products on the fly with a built-in scanner.",
-  },
-  {
-    icon: Monitor,
-    title: "Digital Signage Integration",
-    text: "Showcase and schedule eye-catching digital displays. No extra hardware needed!",
-  },
-  {
-    icon: Fingerprint,
-    title: "Biometric Fingerprint Scanner",
-    text: "Improve security of employee logins with personalized permissions and a simple clock-in/out process.",
-  },
-]
-
 const PARTNERS = [
   { name: "HP", src: "/assets/logos/hp-logo.png" },
   { name: "PAX", src: "/assets/logos/pax-logo.svg" },
-  { name: "Zebra", src: "/assets/logos/zebra-logo.png" },
+  { name: "Zebra", src: "/assets/logos/zebra-logo.webp" },
   { name: "Unitech", src: "/assets/logos/unitech-logo.svg" },
 ]
 
@@ -64,22 +46,23 @@ export default function HardwarePage() {
   return (
     <SiteLayout
       title="Hardware"
-      description="Retail-ready POS hardware from SellSync: touchscreen terminals, barcode scanners, receipt printers, cash drawers and payment terminals, with warranty and lease options."
+      description="Retail-ready POS hardware from SellSync: touchscreen terminals, barcode scanners, receipt printers, cash drawers and label printers, with warranty and lease options."
     >
       <PageHero
         breadcrumb="Hardware"
-        eyebrow="Hardware"
+        eyebrow="Retail POS Hardware"
         title={
           <>
             Retail-Ready Hardware That <span className="text-brand-orange">Works Out of the Box.</span>
           </>
         }
-        description="Terminals, scanners, printers, cash drawers and payment devices, configured for SellSync and backed by warranty and flexible lease options."
+        description="POS terminals, barcode scanners, receipt printers, cash drawers and label printers, configured for SellSync and backed by warranty and flexible lease options."
         secondaryAction={{ label: "Contact Sales", to: "/contact" }}
         visual={<HardwareStage />}
       />
 
-      <HardwareKitSection />
+      {/* Product catalog: same cards as the Products page, each with View Details */}
+      <FeaturedProductSection variant="brand" />
 
       {/* The SellSync POS difference */}
       <section className="brand-section bg-brand-soft">
@@ -104,16 +87,13 @@ export default function HardwarePage() {
         </div>
       </section>
 
-      {/* Product catalog */}
-      <FeaturedProductSection variant="brand" />
-
       {/* Lease options */}
-      <section className="brand-section bg-brand-soft">
+      <section className="brand-section bg-white">
         <div className="brand-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <motion.div {...reveal} className="overflow-hidden rounded-[14px] border border-brand-line bg-white">
             <img
-              src="https://cdn-jgbln.nitrocdn.com/pGVUzxswVhZZvBNINwSqErPDBHkaqMDe/assets/images/optimized/rev-621b940/goftx.com/wp-content/uploads/2025/01/Hardware-Options.png"
-              alt="Affordable POS hardware options"
+              src="/hardware/sellsync-pos-terminal-dashboard-dual-front.webp"
+              alt="SellSync Dual-Screen POS Terminal"
               loading="lazy"
               className="w-full object-cover"
             />
@@ -142,49 +122,6 @@ export default function HardwarePage() {
               </Link>
             </Button>
           </motion.div>
-        </div>
-      </section>
-
-      {/* New display */}
-      <section className="brand-section bg-white">
-        <div className="brand-container">
-          <SectionHeader
-            eyebrow="Now available"
-            title="The Complete POS Display That Redefines Customer Experience"
-            description="The newest SellSync POS hardware brings scanning, signage and secure staff logins into one device."
-          />
-          <motion.div {...reveal} className="mx-auto mb-12 max-w-5xl">
-            <img
-              src="https://cdn-jgbln.nitrocdn.com/pGVUzxswVhZZvBNINwSqErPDBHkaqMDe/assets/images/optimized/rev-621b940/goftx.com/wp-content/uploads/2025/04/Biometric-Fingerprint-Scanner-1.png"
-              alt="SellSync POS display with built-in scanner and fingerprint reader"
-              loading="lazy"
-              className="w-full object-contain"
-            />
-          </motion.div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {DISPLAY_FEATURES.map(({ icon: Icon, title, text }, index) => (
-              <motion.div
-                key={title}
-                {...reveal}
-                transition={{ ...reveal.transition, delay: index * 0.08 }}
-                className="brand-card p-6"
-              >
-                <span className="brand-icon-tile">
-                  <Icon className="h-6 w-6" />
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-brand-ink">{title}</h3>
-                <p className="mt-2 text-base leading-[1.5] text-brand-muted">{text}</p>
-              </motion.div>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button asChild className={ctaButton}>
-              <Link to="/demo">See How It Works</Link>
-            </Button>
-            <Button asChild className={outlineButton}>
-              <Link to="/contact">Add To Quote</Link>
-            </Button>
-          </div>
         </div>
       </section>
 

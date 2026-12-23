@@ -5,6 +5,7 @@ import { SiteLayout } from "@/components/site/site-layout"
 import { PageHero } from "@/components/site/page-hero"
 import { DemoRequestSection, HomeFAQ } from "@/components/site/sections"
 import { reveal } from "@/components/site/brand"
+import { ContactSection } from "@/components/site/contact-section"
 
 const OPTIONS = [
   {
@@ -34,13 +35,13 @@ export default function ContactPage() {
     >
       <PageHero
         breadcrumb="Contact"
-        eyebrow="Contact"
+        eyebrow="Sales & Support"
         title={
           <>
             Let's Talk About <span className="text-brand-orange">Your Store.</span>
           </>
         }
-        description="Tell us what you need and our team will tailor a demo, plan and hardware setup for your business."
+        description="Questions about SellSync POS? Tell us what you need and our team will tailor a demo, plan and hardware setup for your business."
         secondaryAction={{ label: "Browse FAQs", to: "/faq" }}
       />
 
@@ -71,6 +72,8 @@ export default function ContactPage() {
           ))}
         </div>
       </section>
+
+      <ContactSection className="bg-white" />
 
       <DemoRequestSection />
 

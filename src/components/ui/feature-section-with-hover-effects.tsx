@@ -15,7 +15,7 @@ export function FeaturesSectionWithHoverEffects() {
     {
       title: "SaaS Model",
       description:
-        "Simple monthly pricing structure designed for your budget.",
+        "Simple monthly plans designed for your budget.",
       icon: <IconCloud />,
     },
     {
@@ -32,7 +32,7 @@ export function FeaturesSectionWithHoverEffects() {
     {
       title: "Fast Installation",
       description:
-        "Get started immediately with minimal technical setup required.",
+        "Get up and running quickly with minimal technical setup.",
       icon: <IconBolt />,
     },
     {
@@ -49,13 +49,13 @@ export function FeaturesSectionWithHoverEffects() {
     {
       title: "24/7 Support",
       description:
-        "We are available 100% of the time with dedicated support.",
+        "Dedicated support whenever you need it, day or night.",
       icon: <IconPhone />,
     },
     {
-      title: "Money Back Guarantee",
+      title: "Built for Retail",
       description:
-        "If you don't like SellSync, we will convince you to love it.",
+        "Designed around the everyday needs of liquor, convenience, grocery and specialty stores.",
       icon: <IconShieldCheckFilled />,
     },
   ];

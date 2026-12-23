@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom"
 import { motion } from "framer-motion"
-import { Instagram, Twitter, Linkedin, Github } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react"
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -13,113 +11,129 @@ const fadeIn = {
   },
 }
 
+type FooterLink = { label: string; to: string; external?: boolean }
+
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Solutions",
+    links: [
+      { label: "POS & Checkout", to: "/features#pos-checkout" },
+      { label: "Inventory Management", to: "/features/real-time-inventory" },
+      { label: "AI Invoice Scanning", to: "/features/ai-invoice-scanning" },
+      { label: "Loyalty & Rewards", to: "/features/loyalty-rewards" },
+      { label: "Reporting & Analytics", to: "/features/sales-profit-analytics" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      // Plain anchor so the browser scrolls to the section on the home page.
+      { label: "About Us", to: "/about" },
+      { label: "Careers", to: "/careers" },
+      { label: "Contact Us", to: "/contact" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Blog & Resources", to: "/blog" },
+      { label: "Help Center", to: "/faq" },
+      { label: "Video Tutorials", to: "/video-tutorials" },
+      { label: "User Guides", to: "/user-guides" },
+      { label: "What's New", to: "/whats-new" },
+      { label: "Compare POS Systems", to: "/compare" },
+      { label: "Switch to SellSync", to: "/switch" },
+    ],
+  },
+]
+
+const SOCIALS = [
+  { icon: Facebook, label: "Facebook", href: "#" },
+  { icon: Instagram, label: "Instagram", href: "#" },
+  { icon: Youtube, label: "YouTube", href: "#" },
+  { icon: Linkedin, label: "LinkedIn", href: "#" },
+]
+
+const linkClass = "text-[15px] text-white/80 transition-colors hover:text-white"
+
+function FooterLogo() {
+  return (
+    <Link to="/" aria-label="SellSync home" className="flex w-fit items-center gap-3">
+      {/* Basket mark cropped from the transparent logo; wordmark set in white for the navy footer */}
+      <span aria-hidden="true" className="block h-[60px] w-[44px] shrink-0 overflow-hidden">
+        <img src="/loaderlogo.png" alt="" loading="lazy" decoding="async" className="h-[60px] w-auto max-w-none" />
+      </span>
+      <span className="leading-none">
+        <span className="block text-[34px] font-extrabold tracking-tight text-white">SELL SYNC</span>
+        <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.06em] text-brand-orange">
+          Smart Sales, Anytime, Anywhere.
+        </span>
+      </span>
+    </Link>
+  )
+}
+
 export function Footer() {
   return (
-    <footer className="w-full bg-brand-navy font-inter">
+    <footer className="w-full bg-brand-navy font-inter text-white">
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
         variants={fadeIn}
-        className="brand-container grid gap-10 py-16 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+        className="brand-container grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1.2fr)_minmax(0,0.9fr)_minmax(0,0.9fr)] lg:gap-x-10"
       >
-        <div className="space-y-3">
-          <Link to="/" className="flex items-center space-x-2 sm:space-x-3">
-            <span className="font-extrabold text-xl tracking-wide text-white">SELL<span className="text-brand-orange">SYNC</span></span>
-          </Link>
-          <p className="text-xs sm:text-sm text-[#B8C7DA]">
-            The smarter POS system for modern USA retail stores. Streamline operations and grow your business.
+        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+          <FooterLogo />
+          <p className="mt-6 max-w-[340px] text-[15px] leading-relaxed text-white/80">
+            The all-in-one retail POS platform for liquor stores, convenience stores, grocery stores and more.
           </p>
-          <div className="flex space-x-3">
-            {[
-              { icon: <Instagram className="h-4 sm:h-5 w-4 sm:w-5" />, label: "Instagram" },
-              { icon: <Twitter className="h-4 sm:h-5 w-4 sm:w-5" />, label: "Twitter" },
-              { icon: <Linkedin className="h-4 sm:h-5 w-4 sm:w-5" />, label: "LinkedIn" },
-              { icon: <Github className="h-4 sm:h-5 w-4 sm:w-5" />, label: "GitHub" },
-            ].map((social, index) => (
-              <motion.div key={index} whileHover={{ y: -5, scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                <a href="#" className="text-[#B8C7DA] hover:text-white transition-colors">
-                  {social.icon}
-                  <span className="sr-only">{social.label}</span>
-                </a>
-              </motion.div>
+          <div className="mt-6 flex items-center gap-5">
+            {SOCIALS.map(({ icon: Icon, label, href }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                className="text-white transition-colors hover:text-brand-orange"
+              >
+                <Icon className="h-6 w-6" strokeWidth={label === "YouTube" ? 2 : 1.75} />
+              </a>
             ))}
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-6 sm:gap-3 sm:grid-cols-2 lg:grid-cols-1">
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-white">Navigate</h3>
-            <nav className="mt-3 sm:mt-4 flex flex-col space-y-2 text-xs sm:text-sm">
-              <Link to="/products" className="text-[#B8C7DA] hover:text-white transition-colors">
-                Products
-              </Link>
-              <Link to="/features" className="text-[#B8C7DA] hover:text-white transition-colors">
-                Features
-              </Link>
-              <Link to="/hardware" className="text-[#B8C7DA] hover:text-white transition-colors">
-                Hardware
-              </Link>
-              <Link to="/pricing" className="text-[#B8C7DA] hover:text-white transition-colors">
-                Pricing
-              </Link>
-              <Link to="/industries" className="text-[#B8C7DA] hover:text-white transition-colors">
-                Industries
-              </Link>
-            </nav>
-          </div>
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-white">Support</h3>
-            <nav className="mt-3 sm:mt-4 flex flex-col space-y-2 text-xs sm:text-sm">
-              <Link to="/contact" className="text-[#B8C7DA] hover:text-white transition-colors">
-                Contact Us
-              </Link>
-              <Link to="/faq" className="text-[#B8C7DA] hover:text-white transition-colors">
-                FAQ
-              </Link>
-            </nav>
 
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-6 sm:gap-3 sm:grid-cols-2 lg:grid-cols-1">
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-white">Legal</h3>
-            <nav className="mt-3 sm:mt-4 flex flex-col space-y-2 text-xs sm:text-sm">
-              <Link to="/privacy-policy" className="text-[#B8C7DA] hover:text-white transition-colors">
-                Privacy Policy
-              </Link>
-              <Link to="/terms-of-service" className="text-[#B8C7DA] hover:text-white transition-colors">
-                Terms of Service
-              </Link>
-              <Link to="/cookie-policy" className="text-[#B8C7DA] hover:text-white transition-colors">
-                Cookie Policy
-              </Link>
-            </nav>
-          </div>
-        </div>
-        <div className="space-y-3 sm:col-span-2 lg:col-span-1">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-white">Subscribe to our newsletter</h3>
-          <p className="text-xs sm:text-sm text-[#B8C7DA]">
-            Stay updated with POS tips, retail trends, and SellSync news.
-          </p>
-          <form className="flex flex-col sm:flex-row gap-2 sm:gap-0 sm:space-x-3">
-            <Input type="email" placeholder="Enter your email" aria-label="Email address" className="h-11 max-w-lg flex-1 rounded-[10px] border-white/20 bg-white/5 text-base text-white placeholder:text-[#8FA3BC]" />
-            <Button type="submit" className="h-11 w-full rounded-[10px] bg-brand-orange-dark px-5 text-base font-semibold text-white hover:bg-brand-orange-darker sm:w-auto">
-              Subscribe
-            </Button>
-          </form>
-        </div>
+        {COLUMNS.map((col) => (
+          <nav key={col.title} aria-label={col.title}>
+            <h3 className="text-[17px] font-bold text-white">{col.title}</h3>
+            <ul className="mt-4 space-y-3">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  {l.external ? (
+                    <a href={l.to} className={linkClass}>{l.label}</a>
+                  ) : (
+                    <Link to={l.to} className={linkClass}>{l.label}</Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </motion.div>
-      <div className="border-t border-white/10 bg-brand-navy">
-        <div className="brand-container flex flex-col items-center justify-between gap-2 pb-24 pt-6 md:flex-row md:pb-6">
-          <p className="text-xs text-[#B8C7DA] text-center md:text-left">
-            &copy; {new Date().getFullYear()} SellSync. All rights reserved.
-          </p>
-          <div className="flex flex-col items-center md:items-end gap-1">
-            <p className="text-xs text-[#B8C7DA] text-center md:text-right">102 South Old Belair Road, Grovetown, GA 30813</p>
-            <p className="text-[10px] text-[#8FA3BC] text-center md:text-right">Powered by cloud technology in the USA</p>
-          </div>
+
+      <div className="border-t border-white/15">
+        <div className="brand-container flex flex-col items-center justify-between gap-3 pb-24 pt-5 md:flex-row md:pb-5">
+          <p className="text-[14px] text-white/80">&copy; {new Date().getFullYear()} SellSync. All rights reserved.</p>
+          <nav aria-label="Legal" className="flex items-center text-[14px]">
+            <Link to="/privacy-policy" className="pr-5 text-white/80 transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true" className="h-4 w-px bg-white/40" />
+            <Link to="/terms-of-service" className="pl-5 text-white/80 transition-colors hover:text-white">
+              Terms of Service
+            </Link>
+          </nav>
         </div>
       </div>
-    </footer >
+    </footer>
   )
 }

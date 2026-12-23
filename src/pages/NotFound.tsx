@@ -1,7 +1,18 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
+import { ArrowLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Home, Search, ArrowLeft } from "lucide-react";
+import { SiteLayout } from "@/components/site/site-layout";
+import { gradientCtaButton, outlineButton } from "@/components/site/brand";
+import { cn } from "@/lib/utils";
+
+const POPULAR_LINKS = [
+  { label: "Products", to: "/products" },
+  { label: "Features", to: "/features" },
+  { label: "Hardware", to: "/hardware" },
+  { label: "Pricing", to: "/pricing" },
+  { label: "Contact", to: "/contact" },
+];
 
 const NotFound = () => {
   const location = useLocation();
@@ -11,54 +22,53 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-destructive/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
-      </div>
-
-      <div className="text-center space-y-8 p-8 max-w-lg">
-        <div className="relative">
-          <div className="text-[160px] font-bold leading-none bg-gradient-to-br from-primary via-secondary to-accent bg-clip-text text-transparent">
-            404
-          </div>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-32 h-32 rounded-full bg-muted/50 flex items-center justify-center">
-              <Search className="w-16 h-16 text-muted-foreground/50" />
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-3">
-          <h1 className="text-3xl font-bold tracking-tight">Page Not Found</h1>
-          <p className="text-lg text-muted-foreground">
-            The page you're looking for doesn't exist or has been moved.
+    <SiteLayout title="Page Not Found">
+      <section className="relative overflow-hidden bg-brand-soft px-4 pb-20 pt-36 sm:pt-40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(55%_70%_at_50%_0%,rgba(21,159,210,0.16),transparent_70%)]"
+        />
+        <div className="relative mx-auto max-w-xl text-center">
+          <p className="text-[96px] font-extrabold leading-none tracking-tight text-brand-blue sm:text-[128px]">404</p>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">Page Not Found</h1>
+          <p className="mt-3 text-lg text-brand-muted">
+            The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
-          <p className="text-sm text-muted-foreground font-mono bg-muted px-3 py-1.5 rounded-lg inline-block">
+          <p className="mt-4 inline-block rounded-lg border border-brand-line bg-white px-3 py-1.5 font-mono text-sm text-brand-muted">
             {location.pathname}
           </p>
-        </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link to="/">
-            <Button size="lg" className="shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all">
-              <Home className="h-5 w-5 mr-2" />
-              Go Home
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild className={cn("h-12 px-6 text-base", gradientCtaButton)}>
+              <Link to="/">
+                <Home className="h-5 w-5" />
+                Go Home
+              </Link>
             </Button>
-          </Link>
-          <Button 
-            size="lg" 
-            variant="outline" 
-            onClick={() => window.history.back()}
-          >
-            <ArrowLeft className="h-5 w-5 mr-2" />
-            Go Back
-          </Button>
+            <Button type="button" onClick={() => window.history.back()} className={cn("h-12 px-6 text-base", outlineButton)}>
+              <ArrowLeft className="h-5 w-5" />
+              Go Back
+            </Button>
+          </div>
+
+          <nav aria-label="Popular pages" className="mt-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.08em] text-brand-muted">Popular pages</p>
+            <ul className="mt-3 flex flex-wrap justify-center gap-2">
+              {POPULAR_LINKS.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    className="inline-block rounded-full border border-brand-line bg-white px-4 py-1.5 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-blue hover:text-brand-blue"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-      </div>
-    </div>
+      </section>
+    </SiteLayout>
   );
 };
 

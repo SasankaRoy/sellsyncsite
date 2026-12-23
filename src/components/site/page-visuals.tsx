@@ -10,22 +10,22 @@ export function HardwareStage() {
       <div className="absolute inset-x-[4%] bottom-[6%] h-[18%] rounded-[50%] bg-white/10 blur-md" />
 
       <img
-        src="/sellsync3pr.png"
+        src="/hardware/sellsync-pos-terminal-dashboard.webp"
         alt=""
         className="absolute left-1/2 top-[2%] w-[58%] -translate-x-1/2 drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
       />
       <img
-        src="/product5.png"
+        src="/hardware/thermal-receipt-printer-cutout.webp"
         alt=""
-        className="absolute bottom-[4%] left-[0%] w-[34%] drop-shadow-[0_20px_28px_rgba(0,0,0,0.5)]"
+        className="absolute bottom-[-1%] left-[-15%] w-[53%] drop-shadow-[0_20px_28px_rgba(0,0,0,0.5)]"
       />
       <img
-        src="/barcode.png"
+        src="/hardware/wireless-barcode-scanner-cutout.webp"
         alt=""
-        className="absolute bottom-[2%] left-[24%] w-[30%] drop-shadow-[0_20px_28px_rgba(0,0,0,0.5)]"
+        className="absolute bottom-[0%] left-[15%] w-[44%] drop-shadow-[0_20px_28px_rgba(0,0,0,0.5)]"
       />
       <img
-        src="/product3.png"
+        src="/product3.webp"
         alt=""
         className="absolute bottom-[2%] right-[0%] w-[40%] drop-shadow-[0_20px_28px_rgba(0,0,0,0.5)]"
       />

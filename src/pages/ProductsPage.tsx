@@ -28,7 +28,7 @@ const PILLARS = [
     icon: CreditCard,
     title: "Payments & Add-ons",
     description:
-      "Accept every major payment method and add tools like automated upselling (FTx Uplift) as your store grows.",
+      "Accept every major payment method and add tools like automated upselling as your store grows.",
     link: { label: "See pricing", to: "/pricing" },
   },
 ]
@@ -41,13 +41,13 @@ export default function ProductsPage() {
     >
       <PageHero
         breadcrumb="Products"
-        eyebrow="Products"
+        eyebrow="Retail POS Software"
         title={
           <>
             Software and Hardware, <span className="text-brand-orange">Built to Work Together.</span>
           </>
         }
-        description="Everything you need to run a modern retail store: cloud POS software, retail-grade hardware and integrated payments from one partner."
+        description="A complete point of sale system for modern retail stores: cloud retail POS software, retail-grade hardware and integrated payments from one partner."
         secondaryAction={{ label: "See Pricing", to: "/pricing" }}
         visual={<HardwareStage />}
       />

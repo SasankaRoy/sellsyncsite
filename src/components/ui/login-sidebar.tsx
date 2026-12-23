@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import type { AxiosInstance } from "axios";
 import Cookies from "js-cookie";
 import { toast } from "sonner";
 import * as SheetPrimitive from "@radix-ui/react-dialog";
@@ -29,14 +29,18 @@ import {
 import { Button } from "@/components/ui/button";
 import Loader from "./loader";
 
-// Create axios instance
-const axiosInstance = axios.create({
-  baseURL: "https://sell-sync.kyptronix.com",
-  headers: {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-  },
-});
+// The HTTP client is only downloaded when someone actually logs in, not on every page load.
+let axiosInstance: Promise<AxiosInstance> | null = null;
+const getAxios = () =>
+  (axiosInstance ??= import("axios").then(({ default: axios }) =>
+    axios.create({
+      baseURL: "https://sell-sync.kyptronix.com",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
+    }),
+  ));
 
 interface LoginSidebarProps {
   variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
@@ -143,7 +147,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
 
     try {
       // Call login API
-      const reqLogin = await axiosInstance.post(
+      const reqLogin = await (await getAxios()).post(
         "/api/v1/auth/login",
         loginPayload,
         {
@@ -154,7 +158,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
       );
 
       if (reqLogin.status === 200 && reqLogin.data) {
-        toast.success("Login Success");
+        toast.success("Logged in successfully");
 
         // Store all cookies
         const userType = reqLogin.data.user_type;
@@ -209,7 +213,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
         error?.response?.data?.error?.email ||
         error?.response?.data?.message ||
         error?.response?.data?.error ||
-        `Login failed! Status: ${error?.response?.status}`;
+        "Login failed. Please try again.";
 
       toast.error(errorMessage);
       setIsLoading(false);
@@ -291,7 +295,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
             // API: Verify OTP & Reset Password
             console.log("Password Reset!", { email, newPassword });
             handleViewChange("login");
-            alert("Password changed successfully! Please login.");
+            alert("Password changed successfully! Please log in.");
           }
         }, 1500);
       }
@@ -317,7 +321,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
 
             {/* Logo */}
             <div className="mb-4">
-              <img src="https://demo.sellsync.com/assets/FullLogo2-BHrAzKAZ.png" alt="SellSync Logo" className="h-24 w-auto" />
+              <img src="https://demo.sellsync.com/assets/FullLogo2-BHrAzKAZ.webp" alt="SellSync Logo" className="h-24 w-auto" />
             </div>
 
             <SheetTitle className="text-2xl font-semibold tracking-tight text-center text-foreground">
@@ -367,8 +371,8 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
 
               {loginType === "pos" ? (
                 <div className="flex flex-col gap-6 py-8 items-center text-center animate-in fade-in duration-300">
-                  <div className="bg-orange-50 p-4 rounded-full">
-                    <img src="https://demo.sellsync.com/assets/FullLogo2-BHrAzKAZ.png" alt="POS" className="h-12 w-auto opacity-80" />
+                  <div className="bg-brand-orange/10 p-4 rounded-full">
+                    <img src="https://demo.sellsync.com/assets/FullLogo2-BHrAzKAZ.webp" alt="POS" className="h-12 w-auto opacity-80" />
                   </div>
                   <div className="space-y-2">
                     <h3 className="font-semibold text-lg">Access POS System</h3>
@@ -378,7 +382,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
                   </div>
                   <Button
                     onClick={() => window.open("https://demo.sellsync.com/", "_blank")}
-                    className="w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 rounded-md transition-all shadow-sm"
+                    className="w-full bg-brand-orange-dark hover:bg-brand-orange-darker text-white font-medium py-2 rounded-md transition-all shadow-sm"
                   >
                     Go to POS Dashboard <ArrowRight className="ml-2 h-4 w-4" /> 
                   </Button>
@@ -394,7 +398,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
                       <label className="text-sm font-medium leading-none">Full Name</label>
                       <div className="relative">
                         <User className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                        <input type="text" placeholder="John Doe" className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 pl-10 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500" value={name} onChange={(e) => setName(e.target.value)} required />
+                        <input type="text" placeholder="John Doe" className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 pl-10 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue" value={name} onChange={(e) => setName(e.target.value)} required />
                       </div>
                     </div>
                   )}
@@ -405,7 +409,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
                       <label className="text-sm font-medium leading-none">Email</label>
                       <div className="relative">
                         <Mail className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                        <input type="email" name="email" placeholder="name@example.com" className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 pl-10 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-all ${emailError ? "border-red-500 focus-visible:ring-red-500" : "border-input focus-visible:ring-orange-500"}`} value={email} onChange={handleOnChange} />
+                        <input type="email" name="email" placeholder="name@example.com" className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 pl-10 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-all ${emailError ? "border-red-500 focus-visible:ring-red-500" : "border-input focus-visible:ring-brand-blue"}`} value={email} onChange={handleOnChange} />
                       </div>
                       {emailError && <p className="text-[0.8rem] font-medium text-red-500">{emailError}</p>}
                     </div>
@@ -417,14 +421,14 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
                       <div className="flex items-center justify-between">
                         <label className="text-sm font-medium leading-none">Password</label>
                         {view === "login" && (
-                          <button type="button" onClick={() => handleViewChange("forgot")} className="text-xs font-medium text-orange-600 hover:text-orange-500 hover:underline">
+                          <button type="button" onClick={() => handleViewChange("forgot")} className="text-xs font-medium text-brand-blue hover:text-brand-navy hover:underline">
                             Forgot password?
                           </button>
                         )}
                       </div>
                       <div className="relative">
                         <Lock className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                        <input type={showPassword ? "text" : "password"} name="password" placeholder="••••••••" className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 pl-10 pr-10 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-all ${passwordError ? "border-red-500 focus-visible:ring-red-500" : "border-input focus-visible:ring-orange-500"}`} value={password} onChange={handleOnChange} />
+                        <input type={showPassword ? "text" : "password"} name="password" placeholder="••••••••" className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 pl-10 pr-10 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-all ${passwordError ? "border-red-500 focus-visible:ring-red-500" : "border-input focus-visible:ring-brand-blue"}`} value={password} onChange={handleOnChange} />
                         <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2.5 text-muted-foreground hover:text-foreground focus:outline-none">
                           {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
@@ -445,7 +449,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
                             type="text"
                             placeholder="123456"
                             maxLength={6}
-                            className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 pl-10 text-sm tracking-[0.5em] font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-all ${otpError ? "border-red-500 focus-visible:ring-red-500" : "border-input focus-visible:ring-orange-500"}`}
+                            className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 pl-10 text-sm tracking-[0.5em] font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-all ${otpError ? "border-red-500 focus-visible:ring-red-500" : "border-input focus-visible:ring-brand-blue"}`}
                             value={otp}
                             onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))}
                           />
@@ -457,7 +461,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
                             type="button"
                             disabled={timer > 0}
                             onClick={() => setTimer(30)}
-                            className={`text-xs font-medium ${timer > 0 ? "text-muted-foreground cursor-not-allowed" : "text-orange-600 hover:underline"}`}
+                            className={`text-xs font-medium ${timer > 0 ? "text-muted-foreground cursor-not-allowed" : "text-brand-blue hover:underline"}`}
                           >
                             {timer > 0 ? `Resend code in ${timer}s` : "Resend code"}
                           </button>
@@ -473,7 +477,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
                             <input
                               type={showNewPassword ? "text" : "password"}
                               placeholder="••••••••"
-                              className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 pl-10 pr-10 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-all ${passwordError ? "border-red-500 focus-visible:ring-red-500" : "border-input focus-visible:ring-orange-500"}`}
+                              className={`flex h-10 w-full rounded-md border bg-background px-3 py-2 pl-10 pr-10 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-all ${passwordError ? "border-red-500 focus-visible:ring-red-500" : "border-input focus-visible:ring-brand-blue"}`}
                               value={newPassword}
                               onChange={(e) => setNewPassword(e.target.value)}
                             />
@@ -492,7 +496,7 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
                   <Button
                     type="submit"
                     disabled={isLoading}
-                    className="mt-2 w-full bg-orange-600 hover:bg-orange-700 text-white font-medium py-2 rounded-md transition-all shadow-sm active:scale-[0.98]"
+                    className="mt-2 w-full bg-brand-orange-dark hover:bg-brand-orange-darker text-white font-medium py-2 rounded-md transition-all shadow-sm active:scale-[0.98]"
                   >
                     {isLoading ? (
                       <>
@@ -539,11 +543,11 @@ export const LoginSidebar: React.FC<LoginSidebarProps> = ({ variant = "ghost", c
           {/* Footer Section */}
           <div className="p-6 bg-muted/20 border-t border-border/40 mt-auto">
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-              <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
+              <a href="/privacy-policy" className="hover:text-foreground transition-colors">Privacy Policy</a>
+              <a href="/terms-of-service" className="hover:text-foreground transition-colors">Terms of Service</a>
             </div>
             <p className="text-center text-[10px] text-muted-foreground/60 mt-4">
-              © 2025 SellSync. All rights reserved.
+              © {new Date().getFullYear()} SellSync. All rights reserved.
             </p>
           </div>
 

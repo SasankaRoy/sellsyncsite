@@ -1,5 +1,6 @@
 
 import PolicyLayout from "@/components/layout/PolicyLayout";
+import { SUPPORT_EMAIL } from "@/components/site/brand";
 
 const TermsOfService = () => {
   const sections = [
@@ -19,10 +20,10 @@ const TermsOfService = () => {
       <section id="agreement" className="scroll-mt-24">
         <h2>1. Agreement to Terms</h2>
         <p>
-          These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and SellSync ("we," "us" or "our"), concerning your access to and use of the SellSync website as well as any other media form, media channel, mobile website or mobile application related, linked, or otherwise connected thereto (collectively, the "Site").
+          These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and SellSync ("we," "us" or "our"), concerning your access to and use of the SellSync website as well as any other media form, media channel, mobile website or mobile application related, linked, or otherwise connected thereto (collectively, the "Site").
         </p>
         <p className="mt-4">
-          You agree that by accessing the Site, you have read, understood, and accept to be bound by all of these Terms of Service. If you do not agree with all of these Terms of Service, then you are expressly prohibited from using the Site and you must discontinue use immediately.
+          You agree that by accessing the Site, you have read, understood, and agree to be bound by all of these Terms of Service. If you do not agree with all of these Terms of Service, then you are expressly prohibited from using the Site and you must discontinue use immediately.
         </p>
       </section>
 
@@ -70,9 +71,9 @@ const TermsOfService = () => {
         <p>
           In order to resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us at:
         </p>
-        <div className="mt-4 p-6 bg-gray-50 rounded-lg">
-          <p className="font-bold text-[#1C244B]">SellSync Support</p>
-          <p>Email: support@sellsync.com</p>
+        <div className="mt-4 p-6 bg-brand-soft rounded-lg border border-brand-line">
+          <p className="font-bold text-brand-navy">SellSync Support</p>
+          <p>Email: <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:underline">{SUPPORT_EMAIL}</a></p>
         </div>
       </section>
     </PolicyLayout>

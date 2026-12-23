@@ -1,182 +1,139 @@
-"use client"
-
-import type React from "react"
-import { useEffect, useRef } from "react"
+import { Link } from "react-router-dom"
+import { motion } from "framer-motion"
 import {
-  Building2,
-  Users,
+  ArrowRight,
+  Boxes,
   Calendar,
-  CheckCircle2,
-  TrendingUp,
-  CreditCard,
-  BarChart3,
   Cloud,
-  Package,
-  Receipt,
-  ShoppingCart,
+  GraduationCap,
+  Headset,
+  LayoutGrid,
+  RefreshCw,
+  Store,
+  Zap,
 } from "lucide-react"
-import { motion, useInView, useSpring, useTransform } from "framer-motion"
+import { Button } from "@/components/ui/button"
+import { gradientCtaButton, reveal } from "@/components/site/brand"
+import { cn } from "@/lib/utils"
 
-const reveal = {
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.5, ease: "easeOut" },
-} as const
-
-const services = [
-  {
-    icon: Cloud,
-    title: "Cloud Integration",
-    description:
-      "Real-time synchronization across all your store locations and devices, powered by secure cloud technology.",
-  },
-  {
-    icon: Package,
-    title: "Inventory Management",
-    description: "Automated alerts, real-time stock updates and clear reporting so you never run out of best sellers.",
-  },
-  {
-    icon: BarChart3,
-    title: "Analytics & Reporting",
-    description: "Make data-driven decisions with insights on sales, margins, staff and customers.",
-  },
-  {
-    icon: CreditCard,
-    title: "Payment Processing",
-    description: "Accept credit cards, debit and digital wallets securely, with every major payment method supported.",
-  },
-  {
-    icon: Receipt,
-    title: "Receipt Management",
-    description: "Customizable receipt templates and automated printing for a smooth checkout experience.",
-  },
-  {
-    icon: ShoppingCart,
-    title: "Multi-Store Support",
-    description: "Centralized control, location-specific settings and unified reporting across your business.",
-  },
+const PILLARS = [
+  { icon: Cloud, title: "Cloud-Based & Secure", text: "Your data is protected and available on every device, wherever you are." },
+  { icon: Store, title: "Built for Retail", text: "Designed around the daily work of real stores, from checkout to back office." },
+  { icon: RefreshCw, title: "Always Improving", text: "New features and updates arrive automatically, with no extra effort." },
+  { icon: Headset, title: "Real Human Support", text: "A team that sets you up, trains your staff and answers when you need help." },
 ]
 
-const stats = [
-  { icon: Users, value: 500, label: "Retail Partners", suffix: "+" },
-  { icon: Building2, value: 1000, label: "Stores Served", suffix: "+" },
-  { icon: Calendar, value: 5, label: "Years in Retail Tech", suffix: "+" },
-  { icon: TrendingUp, value: 98, label: "Customer Satisfaction", suffix: "%" },
+const FACTS = [
+  { icon: LayoutGrid, value: "18+", label: "Built-in POS & software features" },
+  { icon: Store, value: "1000+", label: "Retail stores served" },
+  { icon: Boxes, value: "1", label: "Platform for software and hardware" },
+  { icon: GraduationCap, value: "Day 1", label: "Hands-on setup and staff training" },
 ]
 
-export default function AboutUsSection() {
+/**
+ * "About SellSync" block, used on the landing page and the About page.
+ * Kept at id="about-section" so old "/#about-section" links still land here.
+ */
+export default function AboutUsSection({ showLearnMore = true, className }: { showLearnMore?: boolean; className?: string }) {
   return (
-    <section id="about-section" className="brand-section scroll-mt-20 bg-brand-soft font-inter text-brand-ink">
+    <section id="about-section" className={cn("brand-section scroll-mt-20 overflow-x-clip bg-brand-soft font-inter text-brand-ink", className)}>
       <div className="brand-container">
-        {/* Intro */}
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+          {/* Copy */}
           <motion.div {...reveal}>
-            <span className="brand-eyebrow">What is SellSync</span>
-            <h2 className="brand-h2 mt-4">One Platform for Checkout, Inventory and Growth</h2>
-            <p className="brand-lead mt-4">
-              SellSync is an all-in-one Point-of-Sale system that combines powerful cloud-based software with
-              high-performance POS hardware. Designed for small, medium, and large USA retail stores, it streamlines
-              billing, inventory, customer management, and reporting into a single, easy-to-use platform.
+            <span className="brand-eyebrow">About SellSync</span>
+            <h2 className="mt-4 text-[32px] font-extrabold leading-[1.12] tracking-tight text-brand-navy md:text-[44px]">
+              Technology That Helps Independent Retailers <span className="text-brand-blue">Thrive</span>
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-brand-ink md:text-[19px]">
+              SellSync is a modern retail technology company. We build the cloud POS software and hardware that help store owners run
+              smarter, sell more and grow faster.
             </p>
-            <ul className="mt-6 space-y-3">
-              {[
-                "Works for a single store or many locations",
-                "Software and hardware designed to work together",
-                "Everything stays in sync, anytime, anywhere",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base text-brand-ink">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" />
-                  {item}
+            <p className="mt-3 text-base leading-relaxed text-brand-muted md:text-[17px]">
+              Checkout, inventory, customers, staff and reports all live in one connected system, backed by a team that knows
+              retail and stays with you long after go-live.
+            </p>
+
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {PILLARS.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex items-start gap-3.5 rounded-xl border border-brand-line bg-white p-4 shadow-[0_8px_24px_-18px_rgba(7,28,53,0.4)]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-blue/10 text-brand-blue">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="text-[16px] font-semibold leading-snug text-brand-navy">{title}</h3>
+                    <p className="mt-1 text-[14px] leading-relaxed text-brand-muted">{text}</p>
+                  </div>
                 </li>
               ))}
             </ul>
+
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <Button asChild className={cn(gradientCtaButton, "h-12 px-6 text-base")}>
+                <Link to="/demo">
+                  <Calendar className="h-5 w-5" />
+                  Book a Free Demo
+                </Link>
+              </Button>
+              {showLearnMore && (
+                <Link to="/about" className="inline-flex items-center gap-2 px-1 text-base font-semibold text-brand-blue hover:text-brand-navy">
+                  Learn more about us
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              )}
+            </div>
           </motion.div>
 
-          <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.1 }} className="relative">
-            <div className="overflow-hidden rounded-[14px] border border-brand-line bg-white shadow-[0_24px_48px_-24px_rgba(7,28,53,0.3)]">
+          {/* Office scene with the SellSync sign */}
+          <motion.div {...reveal} className="relative pb-10 sm:pb-0">
+            <div aria-hidden className="absolute -right-4 -top-4 h-40 w-40 rounded-[28px] bg-brand-orange/15 sm:-right-6 sm:-top-6" />
+            <div aria-hidden className="absolute -bottom-4 -left-4 h-40 w-40 rounded-[28px] bg-brand-blue/10 sm:-bottom-6 sm:-left-6" />
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[24px] shadow-[0_30px_60px_-30px_rgba(7,28,53,0.55)]">
               <img
-                src="https://images.unsplash.com/photo-1726137569966-a7354383e2ae?w=900&auto=format&fit=crop&q=70&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHBvcyUyMHN5c3RlbXxlbnwwfHwwfHx8MA%3D%3D"
-                alt="SellSync POS terminal at a retail checkout counter"
+                src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&q=75&w=1400&h=933&fit=crop"
+                alt="SellSync office meeting room"
                 loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
+                className="absolute inset-0 h-full w-full -scale-x-100 object-cover"
               />
+              {/* Wall sign */}
+              <div className="absolute left-[71%] top-[17%] flex h-[31%] w-[27%] items-center justify-center rounded-[4px] bg-white/95 px-[2%] shadow-[0_10px_24px_-8px_rgba(7,28,53,0.45)]">
+                <img src="/loaderlogo.png" alt="" loading="lazy" decoding="async" className="w-full" />
+              </div>
             </div>
-            <div className="absolute -bottom-6 left-6 hidden items-center gap-3 rounded-xl border border-brand-line bg-white px-4 py-3 shadow-lg sm:flex">
-              <span className="brand-icon-tile h-10 w-10">
-                <Cloud className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-sm font-bold text-brand-ink">Always in sync</p>
-                <p className="text-xs text-brand-muted">Cloud backup, every transaction</p>
+
+            {/* Floating highlight card */}
+            <div className="absolute -bottom-2 left-4 right-4 rounded-2xl bg-brand-navy p-4 text-white shadow-[0_20px_40px_-16px_rgba(7,28,53,0.7)] sm:-bottom-8 sm:left-auto sm:right-8 sm:w-[300px] sm:p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-orange text-white">
+                  <Zap className="h-5 w-5" aria-hidden />
+                </span>
+                <div>
+                  <p className="text-[15px] font-bold leading-tight">All-in-one retail platform</p>
+                  <p className="mt-0.5 text-[13px] text-white/70">POS · Inventory · AI · Reports</p>
+                </div>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Capabilities */}
-        <div className="brand-rail mt-16 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
-          {services.map(({ icon: Icon, title, description }, index) => (
-            <motion.div
-              key={title}
-              {...reveal}
-              transition={{ ...reveal.transition, delay: (index % 3) * 0.08 }}
-              className="brand-card p-6 transition-shadow duration-200 hover:shadow-[0_12px_32px_-12px_rgba(7,28,53,0.2)]"
-            >
-              <span className="brand-icon-tile">
-                <Icon className="h-6 w-6" />
+        {/* At a glance */}
+        <motion.ul
+          {...reveal}
+          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-brand-line bg-brand-line lg:mt-20 lg:grid-cols-4"
+        >
+          {FACTS.map(({ icon: Icon, value, label }) => (
+            <li key={label} className="flex items-center gap-4 bg-white p-5 sm:p-6">
+              <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-brand-sky sm:flex">
+                <Icon className="h-5 w-5" aria-hidden />
               </span>
-              <h3 className="mt-4 text-lg font-semibold text-brand-ink">{title}</h3>
-              <p className="mt-2 text-base leading-[1.5] text-brand-muted">{description}</p>
-            </motion.div>
+              <div>
+                <p className="text-[26px] font-extrabold leading-none text-brand-blue md:text-[30px]">{value}</p>
+                <p className="mt-1.5 text-[13px] leading-snug text-brand-muted md:text-[14px]">{label}</p>
+              </div>
+            </li>
           ))}
-        </div>
-
-        {/* Stats */}
-        <div className="mt-8 grid grid-cols-2 overflow-hidden sm:mt-12 rounded-[14px] bg-brand-navy text-white lg:grid-cols-4">
-          {stats.map((stat, i) => (
-            <StatCounter key={stat.label} index={i} {...stat} />
-          ))}
-        </div>
+        </motion.ul>
       </div>
     </section>
-  )
-}
-
-interface StatCounterProps {
-  icon: React.ComponentType<{ className?: string }>
-  value: number
-  label: string
-  suffix: string
-  index: number
-}
-
-function StatCounter({ icon: Icon, value, label, suffix, index }: StatCounterProps) {
-  const countRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(countRef, { once: true })
-  const springValue = useSpring(0, { stiffness: 60, damping: 18 })
-  const displayValue = useTransform(springValue, (latest) => Math.floor(latest).toLocaleString())
-
-  useEffect(() => {
-    if (isInView) springValue.set(value)
-  }, [isInView, value, springValue])
-
-  return (
-    <div
-      ref={countRef}
-      className={[
-        "flex flex-col items-center gap-2 px-3 py-6 text-center sm:px-4 sm:py-8",
-        index % 2 === 1 ? "border-l border-white/10" : "",
-        index >= 2 ? "border-t border-white/10 lg:border-t-0" : "",
-        index === 2 ? "lg:border-l" : "",
-      ].join(" ")}
-    >
-      <Icon className="h-6 w-6 text-brand-sky" />
-      <p className="text-2xl font-bold sm:text-3xl md:text-4xl">
-        <motion.span>{displayValue}</motion.span>
-        <span className="text-brand-orange">{suffix}</span>
-      </p>
-      <p className="text-xs font-medium text-white/80 sm:text-sm">{label}</p>
-    </div>
   )
 }

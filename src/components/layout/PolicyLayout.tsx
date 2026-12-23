@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Navbar } from "@/components/ui/navbar";
-import { Footer } from "@/components/ui/footer";
-import { motion } from "framer-motion";
-import SEO from "@/components/SEO";
+import { SiteLayout } from "@/components/site/site-layout";
+import { PageHero } from "@/components/site/page-hero";
+import { cn } from "@/lib/utils";
 
 interface Section {
   id: string;
@@ -55,31 +54,23 @@ const PolicyLayout: React.FC<PolicyLayoutProps> = ({ title, sections, children }
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-800 font-sans">
-      <SEO title={title} />
-      <Navbar />
+    <SiteLayout title={title}>
+      <PageHero
+        breadcrumb={title}
+        eyebrow="Legal"
+        title={title}
+        description="Please read this page carefully. It explains how SellSync works with you and your information."
+        showActions={false}
+      />
 
-      {/* Hero Section */}
-      <div className="bg-[#1C244B] text-white pt-32 pb-16 sm:pt-40 sm:pb-24">
-        <div className="container px-4 md:px-6 max-w-7xl mx-auto flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 tracking-tight">{title}</h1>
-          </motion.div>
-        </div>
-      </div>
-
-      <div className="flex-1 py-12 sm:py-20 relative">
-        <div className="container px-4 md:px-6 max-w-7xl mx-auto">
+      <div className="relative bg-brand-soft py-12 sm:py-20">
+        <div className="brand-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 relative">
 
             {/* Sidebar Navigation (Desktop) */}
             <div className="hidden lg:block lg:col-span-3 relative">
-              <div className="sticky top-32 bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
-                <h3 className="text-lg font-extrabold uppercase tracking-wide mb-4 text-[#1C244B]">
+              <div className="sticky top-28 rounded-2xl border border-brand-line bg-white p-6 shadow-[0_18px_44px_-30px_rgba(7,28,53,0.45)]">
+                <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.08em] text-brand-navy">
                   On this page
                 </h3>
                 <nav className="flex flex-col space-y-1">
@@ -87,10 +78,13 @@ const PolicyLayout: React.FC<PolicyLayoutProps> = ({ title, sections, children }
                     <button
                       key={section.id}
                       onClick={() => scrollToSection(section.id)}
-                      className={`text-left py-2 px-3 text-sm rounded-lg transition-all duration-200 block w-full ${activeSection === section.id
-                        ? 'bg-blue-50 text-blue-600 font-bold'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium'
-                        }`}
+                      aria-current={activeSection === section.id ? "true" : undefined}
+                      className={cn(
+                        "block w-full rounded-lg px-3 py-2 text-left text-sm transition-all duration-200",
+                        activeSection === section.id
+                          ? "bg-brand-blue/10 font-bold text-brand-blue"
+                          : "font-medium text-brand-muted hover:bg-brand-soft hover:text-brand-navy",
+                      )}
                     >
                       {section.title}
                     </button>
@@ -100,8 +94,8 @@ const PolicyLayout: React.FC<PolicyLayoutProps> = ({ title, sections, children }
             </div>
 
             {/* Main Content Area */}
-            <div className="lg:col-span-9 bg-white rounded-2xl shadow-sm border border-slate-100 p-8 sm:p-12">
-              <div className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-[#1C244B] prose-a:text-blue-600 prose-img:rounded-xl">
+            <div className="rounded-2xl border border-brand-line bg-white p-6 shadow-[0_18px_44px_-30px_rgba(7,28,53,0.45)] sm:p-12 lg:col-span-9">
+              <div className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-brand-navy prose-a:text-brand-blue prose-img:rounded-xl [&>*:first-child>h2]:mt-0 [&>*:first-child]:mt-0">
                 {children}
               </div>
             </div>
@@ -109,8 +103,7 @@ const PolicyLayout: React.FC<PolicyLayoutProps> = ({ title, sections, children }
           </div>
         </div>
       </div>
-      <Footer />
-    </div>
+    </SiteLayout>
   );
 };
 

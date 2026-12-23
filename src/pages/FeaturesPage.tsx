@@ -2,7 +2,9 @@ import { SiteLayout } from "@/components/site/site-layout"
 import { PageHero } from "@/components/site/page-hero"
 import { CapabilityStrip, FeaturesGallery, FinalCTA, WhyChooseSection } from "@/components/site/sections"
 import { HeroPosMockup } from "@/components/ui/hero-pos-mockup"
+import { DeliveryIntegrationsSection } from "@/components/site/delivery-integrations"
 
+// Feature panels carry ids (e.g. #ai-invoice-scanning); the app-wide ScrollToAnchor scrolls to them.
 export default function FeaturesPage() {
   return (
     <SiteLayout
@@ -24,7 +26,9 @@ export default function FeaturesPage() {
 
       <CapabilityStrip />
 
-      <FeaturesGallery />
+      <FeaturesGallery layout="directory" />
+
+      <DeliveryIntegrationsSection />
 
       <WhyChooseSection />
 

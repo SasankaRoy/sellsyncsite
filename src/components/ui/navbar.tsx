@@ -65,7 +65,7 @@ export function Navbar() {
           <div className="flex items-center gap-2 sm:gap-3">
             <Link to="/" className="flex items-center space-x-1 sm:space-x-2 pointer-events-auto">
               <img
-                src="/sellsynclogo.png"
+                src="/sellsynclogo.webp"
                 alt="SellSync Logo"
                 className="h-12 sm:h-16 md:h-20 w-auto"
               />
@@ -112,7 +112,7 @@ export function Navbar() {
             <div className="flex items-center gap-2 sm:gap-3">
               <Link to="/" className="flex items-center space-x-2" onClick={toggleMenu}>
                 <img
-                  src="/sellsynclogo.png"
+                  src="/sellsynclogo.webp"
                   alt="SellSync Logo"
                   className="h-12 w-auto"
                 />

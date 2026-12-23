@@ -8,10 +8,8 @@ import {
   Lock,
   Package,
   Plus,
-  Search,
   Settings,
   ShoppingCart,
-  TrendingUp,
   Users,
   AlertTriangle,
 } from "lucide-react"
@@ -31,6 +29,11 @@ const SCREENS: { key: ScreenKey; label: string; path: string }[] = [
   { key: "inventory", label: "Inventory", path: "inventory" },
 ]
 
+const SCREEN_SHOTS: Partial<Record<ScreenKey, string>> = {
+  admin: "/dashboard/sellsync-admin-sales-dashboard.webp",
+  seller: "/dashboard/sellsync-seller-checkout-cart.webp",
+}
+
 const SIDEBAR = [
   { icon: LayoutDashboard, label: "Dashboard", screen: "admin" as ScreenKey },
   { icon: ShoppingCart, label: "Sales", screen: "seller" as ScreenKey },
@@ -42,139 +45,6 @@ const SIDEBAR = [
 ]
 
 /* ----------------------------- Screens ----------------------------- */
-
-const TREND = [42, 55, 48, 63, 72, 68, 92]
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-
-function AdminScreen() {
-  return (
-    <div className="flex h-full flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-bold sm:text-base">Sales Overview</p>
-        <span className="rounded-md border border-brand-line px-2 py-0.5 text-[10px] font-medium text-brand-muted">Today ▾</span>
-      </div>
-
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        {[
-          { label: "Sales", value: "$8,420.50", delta: "+12.5%", icon: TrendingUp },
-          { label: "Orders", value: "326", delta: "+8.9%", icon: ShoppingCart },
-          { label: "Profit", value: "$2,185.20", delta: "+14.3%", icon: BarChart3 },
-        ].map(({ label, value, delta, icon: Icon }) => (
-          <div key={label} className="rounded-lg border border-brand-line p-2 sm:p-3">
-            <div className="flex items-center gap-1.5 text-[10px] font-medium text-brand-muted">
-              <Icon className="h-3 w-3 text-brand-blue" /> {label}
-            </div>
-            <p className="mt-0.5 truncate text-sm font-bold sm:text-lg">{value}</p>
-            <p className="text-[10px] font-semibold text-emerald-700">▲ {delta}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="grid min-h-0 flex-1 grid-cols-5 gap-2 sm:gap-3">
-        <div className="col-span-3 flex flex-col rounded-lg border border-brand-line p-3">
-          <p className="text-[11px] font-semibold">Sales Trend</p>
-          <div className="mt-2 flex min-h-[88px] flex-1 items-end gap-1.5">
-            {TREND.map((h, i) => (
-              <div
-                key={i}
-                className={cn("flex-1 rounded-t-[3px]", i === TREND.length - 1 ? "bg-brand-orange" : "bg-brand-blue")}
-                style={{ height: `${h}%` }}
-              />
-            ))}
-          </div>
-          <div className="mt-1 flex gap-1.5">
-            {DAYS.map((d) => (
-              <span key={d} className="flex-1 text-center text-[8px] text-brand-muted sm:text-[9px]">{d}</span>
-            ))}
-          </div>
-        </div>
-        <div className="col-span-2 flex flex-col rounded-lg border border-brand-line p-3">
-          <p className="text-[11px] font-semibold">Inventory Status</p>
-          <div className="mt-2 flex flex-1 flex-col items-center justify-center gap-2">
-            <div
-              className="relative h-16 w-16 rounded-full sm:h-20 sm:w-20"
-              style={{ background: "conic-gradient(#16a34a 0 78%, #FF851B 78% 92%, #dc2626 92% 100%)" }}
-            >
-              <div className="absolute inset-[7px] flex flex-col items-center justify-center rounded-full bg-white">
-                <span className="text-xs font-bold sm:text-sm">1,248</span>
-                <span className="text-[8px] text-brand-muted">items</span>
-              </div>
-            </div>
-            <div className="w-full space-y-0.5 text-[9px] text-brand-muted">
-              <p className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-green-600" />In stock 78%</p>
-              <p className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-brand-orange" />Low stock 14%</p>
-              <p className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-red-600" />Out of stock 8%</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const PRODUCTS = [
-  { name: "Cola 12-pack", price: "$9.99", tone: "bg-red-500" },
-  { name: "Red Wine 750ml", price: "$19.99", tone: "bg-rose-800" },
-  { name: "Potato Chips", price: "$3.49", tone: "bg-amber-400" },
-  { name: "Energy Drink", price: "$2.99", tone: "bg-lime-500" },
-  { name: "Coffee Beans", price: "$12.49", tone: "bg-amber-800" },
-  { name: "Water 24-pack", price: "$6.99", tone: "bg-sky-400" },
-]
-
-function SellerScreen() {
-  return (
-    <div className="flex h-full gap-3">
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-2 rounded-lg border border-brand-line px-2.5 py-1.5 text-[10px] text-brand-muted">
-          <Search className="h-3 w-3" /> Scan barcode or search items…
-        </div>
-        <div className="mt-2 flex gap-1.5 text-[10px] font-semibold">
-          {["All", "Beverages", "Snacks", "Wine"].map((c, i) => (
-            <span
-              key={c}
-              className={cn("rounded-full px-2.5 py-1", i === 0 ? "bg-brand-navy text-white" : "bg-brand-soft text-brand-muted")}
-            >
-              {c}
-            </span>
-          ))}
-        </div>
-        <div className="mt-2 grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3">
-          {PRODUCTS.map((p) => (
-            <div key={p.name} className="flex flex-col overflow-hidden rounded-lg border border-brand-line">
-              <div className={cn("h-1.5", p.tone)} />
-              <div className="flex flex-1 flex-col justify-between p-2">
-                <p className="text-[10px] font-semibold leading-tight">{p.name}</p>
-                <p className="mt-1 text-[11px] font-bold text-brand-blue">{p.price}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex w-[42%] max-w-[190px] flex-col rounded-lg bg-brand-soft p-3">
-        <p className="text-[11px] font-bold">Current Sale</p>
-        <div className="mt-2 space-y-1.5 text-[10px]">
-          {[
-            ["Cola 12-pack", "$9.99"],
-            ["Red Wine 750ml", "$19.99"],
-            ["Potato Chips", "$3.49"],
-          ].map(([n, p]) => (
-            <div key={n} className="flex justify-between gap-2">
-              <span className="truncate text-brand-ink">{n}</span>
-              <span className="font-semibold">{p}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-auto space-y-1 border-t border-brand-line pt-2 text-[10px] text-brand-muted">
-          <div className="flex justify-between"><span>Subtotal</span><span>$33.47</span></div>
-          <div className="flex justify-between"><span>Tax</span><span>$2.75</span></div>
-          <div className="flex justify-between text-xs font-bold text-brand-ink"><span>Total</span><span>$36.22</span></div>
-        </div>
-        <div className="mt-2 rounded-md bg-brand-blue py-1.5 text-center text-[11px] font-bold text-white">Pay $36.22</div>
-      </div>
-    </div>
-  )
-}
 
 const STOCK = [
   { name: "Cola 12-pack", sku: "BEV-1012", qty: 148, status: "In stock" },
@@ -193,7 +63,7 @@ function InventoryScreen() {
           <Plus className="h-3 w-3" /> Add item
         </span>
       </div>
-      <div className="flex items-center gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-[10px] text-orange-900">
+      <div className="flex items-center gap-2 rounded-lg border border-brand-orange/30 bg-brand-orange/10 px-3 py-2 text-[10px] text-brand-orange-darker">
         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
         2 items need reordering. Purchase order drafted automatically.
       </div>
@@ -210,7 +80,7 @@ function InventoryScreen() {
               className={cn(
                 "w-fit rounded-full px-1.5 py-0.5 text-[9px] font-semibold",
                 row.status === "In stock" && "bg-emerald-100 text-emerald-800",
-                row.status === "Low" && "bg-orange-100 text-orange-900",
+                row.status === "Low" && "bg-brand-orange/15 text-brand-orange-darker",
                 row.status === "Out" && "bg-red-100 text-red-800",
               )}
             >
@@ -267,6 +137,20 @@ export function HeroPosMockup() {
           </div>
         </div>
 
+        {screen === "admin" || screen === "seller" ? (
+          // Real screenshots of SellSync (admin dashboard, seller checkout); they have their own navigation.
+          <motion.img
+            key={screen}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
+            src={SCREEN_SHOTS[screen]}
+            alt=""
+            width={1903}
+            height={1079}
+            className="block h-auto w-full sm:h-[340px] sm:object-cover sm:object-left-top"
+          />
+        ) : (
         <div className="flex h-[300px] sm:h-[340px]">
           <div className="hidden w-36 shrink-0 flex-col gap-1 bg-brand-navy p-3 text-[11px] text-white/75 sm:flex lg:hidden xl:flex">
             <div className="mb-3 flex items-center gap-2 px-2 pt-1 text-xs font-bold tracking-wide text-white">
@@ -297,13 +181,12 @@ export function HeroPosMockup() {
                 transition={{ duration: 0.2 }}
                 className="h-full"
               >
-                {screen === "admin" && <AdminScreen />}
-                {screen === "seller" && <SellerScreen />}
                 {screen === "inventory" && <InventoryScreen />}
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
+        )}
       </div>
 
       {/* Floating sale notification */}
@@ -316,17 +199,17 @@ export function HeroPosMockup() {
         </span>
         <div>
           <p className="text-xs font-bold">Payment approved</p>
-          <p className="text-[11px] text-brand-muted">Order #1042 · $36.22</p>
+          <p className="text-[11px] text-brand-muted">Order #1042 · $20.05</p>
         </div>
       </div>
 
       {/* Real SellSync hardware in front of the screen */}
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-0 right-0 hidden items-end justify-between md:flex">
         <div className="-ml-10 flex items-end xl:-ml-16">
-          <img src="/product5.png" alt="" className="w-44 drop-shadow-[0_18px_24px_rgba(0,0,0,0.5)] lg:w-52" />
-          <img src="/barcode.png" alt="" className="-ml-16 w-44 drop-shadow-[0_18px_24px_rgba(0,0,0,0.5)] lg:w-52" />
+          <img src="/hardware/thermal-receipt-printer-cutout.webp" alt="" className="-ml-16 w-64 drop-shadow-[0_18px_24px_rgba(0,0,0,0.5)] lg:w-72" />
+          <img src="/hardware/wireless-barcode-scanner-cutout.webp" alt="" className="-ml-24 w-48 drop-shadow-[0_18px_24px_rgba(0,0,0,0.5)] lg:w-56" />
         </div>
-        <img src="/sellsync3pr.png" alt="" className="-mr-2 w-44 drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)] lg:w-48 xl:-mr-12 xl:w-56" />
+        <img src="/hardware/sellsync-pos-terminal-dashboard.webp" alt="" className="-mr-2 w-44 drop-shadow-[0_24px_30px_rgba(0,0,0,0.55)] lg:w-48 xl:-mr-12 xl:w-56" />
       </div>
     </div>
   )

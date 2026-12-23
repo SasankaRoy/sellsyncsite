@@ -79,6 +79,8 @@ export type TabMedia = {
   src: string;   // image url or video source
   alt?: string;
   type?: "image" | "video"; // media type
+  /** "contain" shows the whole image (good for screenshots); default "cover" fills the panel */
+  fit?: "cover" | "contain";
 };
 
 export type ShowcaseStep = {
@@ -160,20 +162,20 @@ export function FeatureShowcase({
   const activeStepId = steps[activeStepIndex]?.id ?? steps[0]?.id;
 
   return (
-    <section className={cn("w-full bg-background text-foreground", className)}>
-      <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-12 md:py-20 lg:gap-14">
+    <section className={cn("w-full bg-white text-brand-ink", className)}>
+      <div className="brand-container grid grid-cols-1 gap-10 py-16 md:grid-cols-12 md:py-20 lg:gap-14">
         {/* Left column */}
         <div className="md:col-span-6">
           <Badge variant="outline" className="mb-6">
             {eyebrow}
           </Badge>
 
-          <h2 className="text-balance text-4xl font-bold leading-[0.95] sm:text-5xl md:text-6xl pb-1">
+          <h2 className="text-balance pb-1 text-4xl font-extrabold leading-[1.05] tracking-tight text-brand-navy sm:text-5xl">
             {title}
           </h2>
 
           {description ? (
-            <p className="mt-6 max-w-xl text-muted-foreground">{description}</p>
+            <p className="mt-6 max-w-xl text-lg text-brand-muted">{description}</p>
           ) : null}
 
           {/* Stats chips */}
@@ -183,7 +185,7 @@ export function FeatureShowcase({
                 <Badge
                   key={i}
                   variant="secondary"
-                  className="bg-muted text-foreground"
+                  className="bg-brand-soft text-brand-navy"
                 >
                   {s}
                 </Badge>
@@ -202,10 +204,10 @@ export function FeatureShowcase({
             >
               {steps.map((step) => (
                 <AccordionItem key={step.id} value={step.id}>
-                  <AccordionTrigger className="text-left text-base font-medium">
+                  <AccordionTrigger className="text-left text-base font-semibold text-brand-navy">
                     {step.title}
                   </AccordionTrigger>
-                  <AccordionContent className="text-sm text-muted-foreground">
+                  <AccordionContent className="text-sm text-brand-muted">
                     {step.text}
                   </AccordionContent>
                 </AccordionItem>
@@ -215,7 +217,7 @@ export function FeatureShowcase({
             {/* CTAs */}
             <div className="mt-8 flex flex-wrap gap-3">
               <LoginSidebar
-                className="bg-gradient-to-r from-[#D87027] to-[#f08a4b] hover:from-[#c5621f] hover:to-[#db7b40] text-white border-none h-11 px-8 rounded-md text-base"
+                className="h-11 rounded-[10px] border-none bg-[linear-gradient(180deg,#FF851B_0%,#E8690C_55%,#B94700_100%)] px-8 text-base font-bold text-white hover:brightness-110"
                 variant="ghost"
                 triggerText="Get started"
               />
@@ -244,7 +246,7 @@ export function FeatureShowcase({
                       <img
                         src={t.src}
                         alt={t.alt ?? t.label}
-                        className="h-full w-full object-cover"
+                        className={cn("h-full w-full", t.fit === "contain" ? "bg-white object-contain p-4 pb-20" : "object-cover")}
                         loading={idx === 0 ? "eager" : "lazy"}
                       />
                     )}
@@ -259,7 +261,7 @@ export function FeatureShowcase({
                     <TabsTrigger
                       key={t.value}
                       value={t.value}
-                      className="rounded-lg px-4 py-2 data-[state=active]:bg-foreground data-[state=active]:text-background"
+                      className="rounded-lg px-4 py-2 data-[state=active]:bg-brand-navy data-[state=active]:text-white"
                     >
                       {t.label}
                     </TabsTrigger>

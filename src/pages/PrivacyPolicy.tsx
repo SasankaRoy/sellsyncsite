@@ -1,5 +1,6 @@
 
 import PolicyLayout from "@/components/layout/PolicyLayout";
+import { SALES_PHONE, SUPPORT_EMAIL } from "@/components/site/brand";
 
 const PrivacyPolicy = () => {
   const sections = [
@@ -19,10 +20,10 @@ const PrivacyPolicy = () => {
       <section id="introduction" className="scroll-mt-24">
         <h2>1. Introduction</h2>
         <p>
-          Welcome to SellSync ("we," "our," or "us"). We comprise of SellSync and its affiliates. We are committed to protecting your privacy and ensuring you have a positive experience on our website and in using our products and services (collectively, "Products").
+          Welcome to SellSync ("we," "our," or "us"). We comprise SellSync and its affiliates. We are committed to protecting your privacy and ensuring you have a positive experience on our website and in using our products and services (collectively, "Products").
         </p>
         <p className="mt-4">
-          This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services. Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the site.
+          This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services. Please read this Privacy Policy carefully. If you do not agree with the terms of this Privacy Policy, please do not access the Site.
         </p>
       </section>
 
@@ -80,11 +81,11 @@ const PrivacyPolicy = () => {
         <p>
           If you have questions or comments about this Privacy Policy, please contact us at:
         </p>
-        <div className="mt-4 p-6 bg-gray-50 rounded-lg">
-          <p className="font-bold text-[#1C244B]">SellSync Support</p>
-          <p>Email: support@sellsync.com</p>
-          <p>Phone: (555) 123-4567</p>
-          <p>Address: 102 South Old Belair Road Grovetown, GA 30813</p>
+        <div className="mt-4 p-6 bg-brand-soft rounded-lg border border-brand-line">
+          <p className="font-bold text-brand-navy">SellSync Support</p>
+          <p>Email: <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:underline">{SUPPORT_EMAIL}</a></p>
+          <p>Phone: <a href={SALES_PHONE.href} className="hover:underline">{SALES_PHONE.display}</a></p>
+          <p>Address: 102 South Old Belair Road, Grovetown, GA 30813</p>
         </div>
       </section>
     </PolicyLayout>

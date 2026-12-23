@@ -1,79 +1,20 @@
-import {
-  ContainerAnimated,
-  ContainerStagger,
-  GalleryGrid,
-  GalleryGridCell,
-} from "@/components/ui/cta-section-gallery"
+import { Link } from "react-router-dom"
+import { motion } from "framer-motion"
+import { ArrowRight, Calendar } from "lucide-react"
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import {
-  ShoppingCart,
-  Store,
-  Shirt,
-  Zap,
-  Wine,
-  Sparkles,
-  PawPrint,
-  Scissors,
-  Pill,
-  Hammer,
-  Utensils,
-  BookOpen,
-  Dumbbell,
-  Gem,
-  Sofa,
-  Wrench,
-  Gamepad2,
-  Gift,
-  Coffee,
-  Cake,
-  Music,
-  Bike,
-  Palette,
-} from "lucide-react"
-import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { gradientCtaButton, reveal } from "@/components/site/brand"
+import { findIndustry, industryPath } from "@/components/site/industries-data"
+import { cn } from "@/lib/utils"
 
-// Industry images - POS system and store related
-const INDUSTRY_IMAGES = [
-  "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=500&h=400&fit=crop", // Clothing & Fashion
-  "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&h=400&fit=crop", // Grocery
-  "https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=400&fit=crop", // Retail Store
-  "https://images.unsplash.com/photo-1567958451986-2de427a4a0be?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmV0YWlsJTIwc3RvcmV8ZW58MHx8MHx8fDA%3D", // POS System (Hero)
-]
-
-const CATEGORIES = [
-  { name: "Grocery Stores", icon: ShoppingCart },
-  { name: "Convenience Stores", icon: Store },
-  { name: "Clothing Stores", icon: Shirt },
-  { name: "Electronics Stores", icon: Zap },
-  { name: "Liquor Stores", icon: Wine },
-  { name: "Beauty Salons", icon: Sparkles },
-  { name: "Nail Salons", icon: Scissors },
-  { name: "Barber Shops", icon: Scissors },
-  { name: "Pet Stores", icon: PawPrint },
-  { name: "Pharmacies", icon: Pill },
-  { name: "Hardware Stores", icon: Hammer },
-  { name: "Restaurants", icon: Utensils },
-  { name: "Bookstores", icon: BookOpen },
-  { name: "Sporting Goods", icon: Dumbbell },
-  { name: "Jewelry Stores", icon: Gem },
-  { name: "Furniture Stores", icon: Sofa },
-  { name: "Auto Parts", icon: Wrench },
-  { name: "Toy Stores", icon: Gamepad2 },
-  { name: "Gift Shops", icon: Gift },
-  { name: "Coffee Shops", icon: Coffee },
-  { name: "Bakeries", icon: Cake },
-  { name: "Music Stores", icon: Music },
-  { name: "Bike Shops", icon: Bike },
-  { name: "Art Supplies", icon: Palette },
-]
-
+/** Every business type SellSync covers, grouped. Also used by the Industries page. */
 export const MODAL_CATEGORIES = [
   {
     title: "Liquor",
@@ -84,98 +25,200 @@ export const MODAL_CATEGORIES = [
     items: "Cigar Lounges, Tobacco Outlets, CBD, Vape Shops, Hookah Lounges, Smoke Shops"
   },
   {
-    title: "Clothing",
-    items: "Department Stores, Boutique Apparel, Custom Fashion, Shoe Stores, Accessories, Sportswear, Kids & Baby"
-  },
-  {
     title: "Convenience & Fuel",
-    items: "Convenience Stores, Digital Food Menus, Fast Food Chains, Cafes, Bistros, Bakeries, Truck Stops, Delis"
+    items: "Convenience Stores, Gas Stations, Truck Stops, Travel Centers, Delis, Bakeries"
   },
   {
-    title: "Nightclub & Bar",
-    items: "Events, Music Festivals, Lounges, Sports Bars, Pubs, Dance Clubs, Comedy Clubs"
-  },
-  {
-    title: "Pet",
-    items: "Pet Supply Stores, Pet eCommerce, Pet Feed Stores, Grooming Salons, Veterinary Clinics, Aquariums"
-  },
-  {
-    title: "Salon & Spa",
-    items: "Spas, Salons, Barbershops, Health & Beauty, Nail Salons, Massage Therapy, Tanning Salons"
+    title: "General Retail",
+    items: "Gift Shops, Hardware Stores, Pharmacies, Pet Stores, Dollar Stores, Specialty Shops"
   },
   {
     title: "Grocery",
     items: "Supermarkets, Farmers' Markets, Organic Food Stores, Specialty Grocers, Butchers, Seafood Markets"
+  },
+  {
+    title: "Bars & Hospitality",
+    items: "Bars, Pubs, Taprooms, Wine Bars, Cocktail Lounges, Brewpubs"
+  },
+  {
+    title: "Beauty & Salons",
+    items: "Nail Salons, Nail Bars, Manicure & Pedicure Studios, Beauty Salons with Retail, Spas with Retail"
   }
 ]
 
+const itemsOf = (title: string) => MODAL_CATEGORIES.find((c) => c.title === title)?.items.split(",").map((s) => s.trim()) ?? []
+
+const INDUSTRIES = [
+  {
+    name: "Liquor Stores",
+    image: "https://images.unsplash.com/photo-1582819509237-d5b75f20ff7a?auto=format&q=70&w=700&h=520&fit=crop",
+    description: "Age verification at checkout, case and bottle pricing, and fast scanning for busy weekend rushes.",
+    businesses: itemsOf("Liquor"),
+    slug: "liquor-stores",
+  },
+  {
+    name: "Convenience Stores",
+    image: "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&q=70&w=700&h=520&fit=crop",
+    description: "Grab-and-go checkout, cooler and shelf inventory, and shift-by-shift cash control.",
+    businesses: findIndustry("convenience-stores")?.businesses ?? [],
+    slug: "convenience-stores",
+  },
+  {
+    name: "Grocery Stores",
+    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&q=70&w=700&h=520&fit=crop",
+    description: "Thousands of SKUs, produce and weighted items, vendor invoices and promotions, all kept in sync.",
+    businesses: itemsOf("Grocery"),
+    slug: "grocery-stores",
+  },
+  {
+    name: "General Retail",
+    image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&q=70&w=700&h=520&fit=crop",
+    description: "Products, loyalty and reporting for gift shops, hardware stores and specialty retailers.",
+    businesses: findIndustry("general-retail")?.businesses ?? [],
+    slug: "general-retail",
+  },
+  {
+    name: "Gas Stations",
+    image: "/industries/gas-station.webp",
+    description: "Fast in-store checkout, age-restricted sales and shift-by-shift cash control for stations that never close.",
+    businesses: findIndustry("gas-stations")?.businesses ?? [],
+    slug: "gas-stations",
+  },
+  {
+    name: "Bars",
+    image: "https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&q=70&w=700&h=520&fit=crop",
+    description: "Quick checkout for the busiest nights, ID checks on alcohol sales and liquor inventory you can trust.",
+    businesses: findIndustry("bars")?.businesses ?? [],
+    slug: "bars",
+  },
+  {
+    name: "Nail Salons",
+    image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&q=70&w=700&h=520&fit=crop",
+    description: "Services and retail in one sale, loyalty for regular clients and polish and supply inventory.",
+    businesses: findIndustry("nail-salons")?.businesses ?? [],
+    slug: "nail-salons",
+  },
+]
+
+function IndustryCard({ industry, index }: { industry: (typeof INDUSTRIES)[number]; index: number }) {
+  return (
+    <Dialog>
+      <motion.li
+        {...reveal}
+        transition={{ ...reveal.transition, delay: (index % 4) * 0.08 }}
+        className="w-[calc(50%-6px)] sm:w-[calc(50%-10px)] lg:w-[calc(25%-18px)]"
+      >
+        <DialogTrigger asChild>
+          <button
+            type="button"
+            className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-brand-line bg-white p-2 text-left sm:p-3 shadow-[0_12px_30px_-18px_rgba(7,28,53,0.35)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_22px_44px_-18px_rgba(7,88,199,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+            aria-label={`${industry.name}: see details`}
+          >
+            <div className="aspect-[4/3] overflow-hidden rounded-xl bg-brand-soft">
+              <img
+                src={industry.image}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex flex-1 flex-col items-center px-1 pb-2 pt-3 text-center sm:px-2 sm:pb-3 sm:pt-5">
+              <h3 className="flex flex-1 items-center text-[16px] font-extrabold leading-tight text-brand-navy sm:text-[20px] lg:text-[22px]">
+                {industry.name}
+              </h3>
+              <span className="mt-3 flex h-9 w-9 items-center justify-center rounded-full sm:mt-5 sm:h-10 sm:w-10 border-2 border-brand-navy text-brand-navy transition-colors group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white">
+                <ArrowRight className="h-5 w-5" strokeWidth={2.5} />
+              </span>
+            </div>
+          </button>
+        </DialogTrigger>
+      </motion.li>
+
+      <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto rounded-2xl bg-white p-0 font-inter">
+        <img src={industry.image} alt="" loading="lazy" decoding="async" className="aspect-[16/7] w-full rounded-t-2xl object-cover" />
+        <div className="p-6 sm:p-8">
+          <DialogHeader className="text-left">
+            <DialogTitle className="text-2xl font-extrabold text-brand-navy">{industry.name}</DialogTitle>
+            <DialogDescription className="text-base leading-[1.5] text-brand-muted">{industry.description}</DialogDescription>
+          </DialogHeader>
+          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.06em] text-brand-ink">Popular with</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {industry.businesses.map((b) => (
+              <li key={b} className="rounded-full border border-brand-line bg-brand-soft px-3 py-1 text-sm font-medium text-brand-ink">
+                {b}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild className={cn(gradientCtaButton, "h-12 px-6 text-base")}>
+              <Link to="/demo">
+                <Calendar className="h-5 w-5" />
+                Book a Free Demo
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="h-12 gap-2 rounded-[10px] border-brand-blue px-6 text-base font-semibold text-brand-blue hover:bg-brand-blue hover:text-white"
+            >
+              <Link to={industryPath(industry.slug)}>
+                Explore {industry.name}
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** "Built for Your Industry": industry cards, each opening a details dialog. A short last row is centred. */
 export const RetailStoreDemo = () => {
   return (
     <section className="brand-section bg-brand-soft font-inter">
-      <div className="brand-container grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <ContainerStagger>
-          <ContainerAnimated>
-            <span className="brand-eyebrow">Industries we serve</span>
-          </ContainerAnimated>
-          <ContainerAnimated>
-            <h2 className="brand-h2 mt-4">Built for Every Type of Retail Store</h2>
-          </ContainerAnimated>
-          <ContainerAnimated>
-            <p className="brand-lead mt-4">
-              SellSync is engineered for versatility, serving a wide range of industries with tailored POS solutions for
-              every retail niche.
-            </p>
-          </ContainerAnimated>
-          <ContainerAnimated className="mt-8 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-            {CATEGORIES.map((category) => {
-              const Icon = category.icon
-              return (
-                <div key={category.name} className="flex min-w-0 items-center gap-2">
-                  <Icon className="h-5 w-5 shrink-0 text-brand-blue" />
-                  <span className="text-[15px] font-medium text-brand-ink">{category.name}</span>
-                </div>
-              )
-            })}
-          </ContainerAnimated>
-          <ContainerAnimated className="mt-8">
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button className="h-12 gap-2 rounded-[10px] border border-brand-blue bg-white px-6 text-base font-semibold text-brand-blue shadow-none hover:bg-brand-blue hover:text-white">
-                  View All Industries
-                  <ArrowRight className="h-5 w-5" />
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto rounded-[14px] bg-white font-inter">
-                <DialogHeader>
-                  <DialogTitle className="mb-4 text-center text-3xl font-bold text-brand-ink">Industries We Serve</DialogTitle>
-                </DialogHeader>
-                <div className="grid grid-cols-1 gap-6 p-2 md:grid-cols-2 lg:grid-cols-3">
-                  {MODAL_CATEGORIES.map((cat) => (
-                    <div key={cat.title} className="rounded-xl border border-brand-line p-5">
-                      <h3 className="text-lg font-bold text-brand-blue">{cat.title}</h3>
-                      <p className="mt-1 text-sm leading-[1.5] text-brand-muted">{cat.items}</p>
-                    </div>
-                  ))}
-                </div>
-              </DialogContent>
-            </Dialog>
-          </ContainerAnimated>
-        </ContainerStagger>
+      <div className="brand-container">
+        <motion.div {...reveal} className="mx-auto max-w-3xl text-center">
+          <h2 className="text-[32px] font-extrabold leading-tight tracking-tight text-brand-navy md:text-[44px]">
+            Built for Your Industry
+          </h2>
+          <p className="mt-3 text-lg text-brand-ink md:text-[20px]">
+            Tailored solutions for different types of retail businesses.
+          </p>
+        </motion.div>
 
-        <GalleryGrid>
-          {INDUSTRY_IMAGES.map((imageUrl, index) => (
-            <GalleryGridCell index={index} key={index} className="shadow-[0_16px_40px_-16px_rgba(7,28,53,0.35)]">
-              <img
-                className="size-full object-cover object-center"
-                width="100%"
-                height="100%"
-                src={imageUrl}
-                alt=""
-                loading="lazy"
-              />
-            </GalleryGridCell>
+        <ul className="mx-auto mt-10 flex max-w-[1320px] flex-wrap justify-center gap-3 sm:gap-5 md:mt-12 lg:gap-6">
+          {INDUSTRIES.map((industry, index) => (
+            <IndustryCard key={industry.name} industry={industry} index={index} />
           ))}
-        </GalleryGrid>
+        </ul>
+
+        <div className="mt-10 text-center">
+          <Dialog>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 text-base font-semibold text-brand-blue underline-offset-4 hover:underline"
+              >
+                View all industries we serve
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </DialogTrigger>
+            <DialogContent className="max-h-[90vh] max-w-5xl overflow-y-auto rounded-[14px] bg-white font-inter">
+              <DialogHeader>
+                <DialogTitle className="mb-4 text-center text-3xl font-bold text-brand-navy">Industries We Serve</DialogTitle>
+              </DialogHeader>
+              <div className="grid grid-cols-1 gap-6 p-2 md:grid-cols-2 lg:grid-cols-3">
+                {MODAL_CATEGORIES.map((cat) => (
+                  <div key={cat.title} className="rounded-xl border border-brand-line p-5">
+                    <h3 className="text-lg font-bold text-brand-blue">{cat.title}</h3>
+                    <p className="mt-1 text-sm leading-[1.5] text-brand-muted">{cat.items}</p>
+                  </div>
+                ))}
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
     </section>
   )

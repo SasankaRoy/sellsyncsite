@@ -54,6 +54,9 @@ const countries = [
 ];
 
 const businessTypes = [
+  "Liquor Store",
+  "Smoke & Vape Shop",
+  "Gas Station",
   "Retail Store",
   "Restaurant",
   "Grocery Store",
@@ -148,10 +151,10 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] lg:max-w-[700px] max-h-[90vh] overflow-y-auto bg-gradient-to-br from-amber-50 to-orange-100 border-amber-300">
+      <DialogContent className="sm:max-w-[500px] lg:max-w-[700px] max-h-[90vh] overflow-y-auto bg-white border-brand-line">
         <DialogHeader className="space-y-3 pb-2">
           <DialogTitle className="text-2xl font-bold text-center">
-            <span className="bg-gradient-to-r from-amber-600 to-orange-700 bg-clip-text text-transparent">
+            <span className="text-brand-navy">
               {planInfo ? `Sign Up for ${planInfo.title}` : "Get Started Today"}
             </span>
           </DialogTitle>
@@ -173,7 +176,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                 value={formData.fullName}
                 onChange={(e) => handleChange("fullName", e.target.value)}
                 required
-                className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                className="border-brand-line focus-visible:ring-brand-blue bg-white"
               />
             </div>
 
@@ -189,7 +192,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                 value={formData.email}
                 onChange={(e) => handleChange("email", e.target.value)}
                 required
-                className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                className="border-brand-line focus-visible:ring-brand-blue bg-white"
               />
             </div>
 
@@ -205,7 +208,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                 value={formData.contactNumber}
                 onChange={(e) => handleChange("contactNumber", e.target.value)}
                 required
-                className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                className="border-brand-line focus-visible:ring-brand-blue bg-white"
               />
             </div>
 
@@ -220,7 +223,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                 value={formData.businessName}
                 onChange={(e) => handleChange("businessName", e.target.value)}
                 required
-                className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                className="border-brand-line focus-visible:ring-brand-blue bg-white"
               />
             </div>
 
@@ -234,7 +237,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                 placeholder="Registration number (optional)"
                 value={formData.businessRegNumber}
                 onChange={(e) => handleChange("businessRegNumber", e.target.value)}
-                className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                className="border-brand-line focus-visible:ring-brand-blue bg-white"
               />
             </div>
 
@@ -248,7 +251,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                 onValueChange={(value) => handleChange("businessType", value)}
                 required
               >
-                <SelectTrigger className="border-amber-200 focus-visible:ring-amber-500 bg-white/80">
+                <SelectTrigger className="border-brand-line focus-visible:ring-brand-blue bg-white">
                   <SelectValue placeholder="Select business type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -271,7 +274,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                 onValueChange={(value) => handleChange("countryLocation", value)}
                 required
               >
-                <SelectTrigger className="border-amber-200 focus-visible:ring-amber-500 bg-white/80">
+                <SelectTrigger className="border-brand-line focus-visible:ring-brand-blue bg-white">
                   <SelectValue placeholder="Select your country" />
                 </SelectTrigger>
                 <SelectContent>
@@ -289,7 +292,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                 {/* Number of Hardware Kits */}
                 <div className="space-y-2">
                   <Label htmlFor="hardwareKitCount" className="text-sm font-medium text-gray-700">
-                    Number of Hardware Kit <span className="text-red-500">*</span>
+                    Number of Hardware Kits <span className="text-red-500">*</span>
                   </Label>
                   <Input
                     id="hardwareKitCount"
@@ -299,7 +302,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                     value={formData.hardwareKitCount}
                     onChange={(e) => handleChange("hardwareKitCount", e.target.value)}
                     required
-                    className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                    className="border-brand-line focus-visible:ring-brand-blue bg-white"
                   />
                 </div>
 
@@ -314,7 +317,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                     value={formData.addressLine1}
                     onChange={(e) => handleChange("addressLine1", e.target.value)}
                     required
-                    className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                    className="border-brand-line focus-visible:ring-brand-blue bg-white"
                   />
                 </div>
 
@@ -328,7 +331,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                     placeholder="Apartment, suite, etc. (optional)"
                     value={formData.addressLine2}
                     onChange={(e) => handleChange("addressLine2", e.target.value)}
-                    className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                    className="border-brand-line focus-visible:ring-brand-blue bg-white"
                   />
                 </div>
 
@@ -344,7 +347,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                       value={formData.city}
                       onChange={(e) => handleChange("city", e.target.value)}
                       required
-                      className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                      className="border-brand-line focus-visible:ring-brand-blue bg-white"
                     />
                   </div>
                   <div className="space-y-2">
@@ -357,7 +360,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                       value={formData.stateProvince}
                       onChange={(e) => handleChange("stateProvince", e.target.value)}
                       required
-                      className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                      className="border-brand-line focus-visible:ring-brand-blue bg-white"
                     />
                   </div>
                 </div>
@@ -373,7 +376,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
                     value={formData.zipCode}
                     onChange={(e) => handleChange("zipCode", e.target.value)}
                     required
-                    className="border-amber-200 focus-visible:ring-amber-500 bg-white/80"
+                    className="border-brand-line focus-visible:ring-brand-blue bg-white"
                   />
                 </div>
               </>
@@ -384,7 +387,7 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-semibold py-6 text-base shadow-lg shadow-amber-500/30"
+              className="w-full gap-2 bg-gradient-to-r from-brand-orange to-brand-orange-dark hover:from-brand-orange-dark hover:to-brand-orange-darker text-white font-semibold py-6 text-base shadow-lg shadow-brand-orange/30"
             >
               {isSubmitting ? (
                 <>
@@ -399,11 +402,11 @@ function SignupModal({ open, onOpenChange, planInfo, isYearly, allAddons, toggle
 
           <p className="text-xs text-center text-gray-500">
             By submitting, you agree to our{" "}
-            <a href="/terms" className="text-amber-600 hover:underline">
+            <a href="/terms-of-service" className="text-brand-blue hover:underline">
               Terms of Service
             </a>{" "}
             and{" "}
-            <a href="/privacy" className="text-amber-600 hover:underline">
+            <a href="/privacy-policy" className="text-brand-blue hover:underline">
               Privacy Policy
             </a>
             .
