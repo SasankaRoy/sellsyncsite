@@ -31,6 +31,8 @@ export default {
           ink: "#142033",
           muted: "#4A5A70",
           line: "#DCE5EF",
+          // Stronger rule for separators (header divider, section borders, table rows).
+          divider: "#8396AE",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

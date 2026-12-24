@@ -119,7 +119,7 @@ export default function AboutUsSection({ showLearnMore = true, className }: { sh
         {/* At a glance */}
         <motion.ul
           {...reveal}
-          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-brand-line bg-brand-line lg:mt-20 lg:grid-cols-4"
+          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-brand-divider bg-brand-divider lg:mt-20 lg:grid-cols-4"
         >
           {FACTS.map(({ icon: Icon, value, label }) => (
             <li key={label} className="flex items-center gap-4 bg-white p-5 sm:p-6">

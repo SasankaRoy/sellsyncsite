@@ -126,7 +126,7 @@ export default function HardwarePage() {
       </section>
 
       {/* Partners */}
-      <section className="border-y border-brand-line bg-brand-soft py-12 md:py-16">
+      <section className="border-y border-brand-divider bg-brand-soft py-12 md:py-16">
         <div className="brand-container">
           <p className="text-center text-sm font-semibold uppercase tracking-[0.08em] text-brand-muted">
             Our hardware partners

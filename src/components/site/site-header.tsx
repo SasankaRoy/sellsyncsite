@@ -167,7 +167,7 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          "fixed top-0 z-50 w-full border-b border-brand-line bg-white transition-shadow duration-200",
+          "fixed top-0 z-50 w-full border-b border-brand-divider bg-white transition-shadow duration-200",
           isScrolled && "shadow-[0_4px_16px_rgba(7,28,53,0.08)]",
         )}
       >
@@ -176,7 +176,7 @@ export function SiteHeader() {
             <img src="/sellsynclogo.webp" alt="SellSync" className="h-12 w-auto sm:h-16 2xl:h-[70px]" />
           </Link>
 
-          <span aria-hidden="true" className="hidden h-10 w-px bg-brand-line xl:block" />
+          <span aria-hidden="true" className="hidden h-10 w-px bg-brand-divider xl:block" />
 
           <nav aria-label="Main" className="hidden items-center xl:flex">
             {NAV_MENU.map((entry) => (
@@ -226,7 +226,7 @@ export function SiteHeader() {
           transition={{ duration: 0.2 }}
           className="fixed inset-0 z-50 overflow-y-auto bg-white font-inter xl:hidden"
         >
-          <div className="brand-container flex h-20 items-center justify-between border-b border-brand-line">
+          <div className="brand-container flex h-20 items-center justify-between border-b border-brand-divider">
             <Link to="/" aria-label="SellSync home" onClick={closeMenu}>
               <img src="/sellsynclogo.webp" alt="SellSync" className="h-12 w-auto" />
             </Link>
@@ -265,7 +265,7 @@ export function SiteHeader() {
                     <ChevronDown className={cn("h-5 w-5 text-brand-blue transition-transform", expanded && "rotate-180")} />
                   </button>
                   {expanded && (
-                    <ul className="mb-2 ml-3 border-l-2 border-brand-line pl-2">
+                    <ul className="mb-2 ml-3 border-l-2 border-brand-divider pl-2">
                       {entry.children.map((child) => (
                         <li key={child.label}>
                           <MenuLink
@@ -280,7 +280,7 @@ export function SiteHeader() {
                 </div>
               )
             })}
-            <div className="mt-4 flex flex-col gap-3 border-t border-brand-line pt-6">
+            <div className="mt-4 flex flex-col gap-3 border-t border-brand-divider pt-6">
               <a
                 href={SALES_PHONE.href}
                 className="flex items-center justify-center gap-2 py-2 text-lg font-semibold text-brand-ink"

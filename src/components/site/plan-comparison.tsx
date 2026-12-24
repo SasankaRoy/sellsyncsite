@@ -198,7 +198,7 @@ export function PlanComparisonTable() {
                 <tr>
                   <th
                     scope="col"
-                    className="w-[34%] rounded-tl-2xl border-b border-brand-line bg-white px-3 py-4 align-bottom sm:w-[38%] sm:p-6 lg:sticky lg:top-20 lg:z-20"
+                    className="w-[34%] rounded-tl-2xl border-b border-brand-divider bg-white px-3 py-4 align-bottom sm:w-[38%] sm:p-6 lg:sticky lg:top-20 lg:z-20"
                   >
                     <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-brand-muted">Features</span>
                   </th>
@@ -209,7 +209,7 @@ export function PlanComparisonTable() {
                         key={p.key}
                         scope="col"
                         className={cn(
-                          "relative border-b border-brand-line px-1.5 py-4 text-center align-bottom sm:p-6 lg:sticky lg:top-20 lg:z-10",
+                          "relative border-b border-brand-divider px-1.5 py-4 text-center align-bottom sm:p-6 lg:sticky lg:top-20 lg:z-10",
                           featured ? "bg-[#FFF6EE]" : "bg-white",
                           i === plans.length - 1 && "rounded-tr-2xl",
                         )}
@@ -250,7 +250,7 @@ export function PlanComparisonTable() {
                       <th
                         scope="colgroup"
                         colSpan={plans.length + 1}
-                        className="border-b border-brand-line bg-brand-soft px-4 py-3 sm:px-6"
+                        className="border-b border-brand-divider bg-brand-soft px-4 py-3 sm:px-6"
                       >
                         <span className="inline-flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.06em] text-brand-navy sm:text-[14px]">
                           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-navy text-white">
@@ -264,7 +264,7 @@ export function PlanComparisonTable() {
                       <tr key={row.label} className="group/row">
                         <th
                           scope="row"
-                          className="border-b border-brand-line bg-white px-3 py-3.5 font-normal transition-colors group-hover/row:bg-brand-soft/60 sm:px-6"
+                          className="border-b border-brand-divider bg-white px-3 py-3.5 font-normal transition-colors group-hover/row:bg-brand-soft/60 sm:px-6"
                         >
                           {row.to ? (
                             <Link to={row.to} className="text-[14px] font-semibold text-brand-ink hover:text-brand-blue sm:text-[15px]">
@@ -279,7 +279,7 @@ export function PlanComparisonTable() {
                           <td
                             key={p.key}
                             className={cn(
-                              "border-b border-brand-line px-1 py-3.5 text-center transition-colors sm:px-4 group-hover/row:bg-brand-soft/60",
+                              "border-b border-brand-divider px-1 py-3.5 text-center transition-colors sm:px-4 group-hover/row:bg-brand-soft/60",
                               p.key === "pro" && "bg-[#FFF6EE]/70",
                             )}
                           >

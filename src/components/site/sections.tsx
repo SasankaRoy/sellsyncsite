@@ -44,7 +44,7 @@ import { cn } from "@/lib/utils"
 
 export function CapabilityStrip() {
   return (
-    <section aria-label="Core capabilities" className="border-b border-brand-line bg-white">
+    <section aria-label="Core capabilities" className="border-b border-brand-divider bg-white">
       <div className="brand-container grid grid-cols-2 gap-x-4 gap-y-5 py-6 sm:gap-y-6 sm:py-8 lg:grid-cols-3 xl:grid-cols-6 xl:gap-y-0">
         {[
           { icon: Cloud, title: "Cloud-Based POS", text: "Access from anywhere" },
@@ -56,7 +56,7 @@ export function CapabilityStrip() {
         ].map(({ icon: Icon, title, text }, i) => (
           <div
             key={title}
-            className={cn("flex items-center gap-3 xl:px-4", i > 0 && "xl:border-l xl:border-brand-line", i === 0 && "xl:pl-0")}
+            className={cn("flex items-center gap-3 xl:px-4", i > 0 && "xl:border-l xl:border-brand-divider", i === 0 && "xl:pl-0")}
           >
             <Icon className="h-6 w-6 shrink-0 text-brand-blue sm:h-8 sm:w-8" strokeWidth={1.75} />
             <div>
@@ -274,7 +274,7 @@ export function DemoRequestSection() {
                     <span className={cn("text-sm font-semibold", current ? "text-brand-ink" : "hidden text-brand-muted sm:inline")}>
                       {label}
                     </span>
-                    {step < 3 && <span className="h-px flex-1 bg-brand-line" />}
+                    {step < 3 && <span className="h-px flex-1 bg-brand-divider" />}
                   </li>
                 )
               })}
@@ -573,7 +573,7 @@ export function FinalCTA({ className }: { className?: string }) {
           </div>
 
           {/* Trust */}
-          <div className="flex items-center gap-4 border-t border-brand-line p-8 lg:border-l lg:border-t-0">
+          <div className="flex items-center gap-4 border-t border-brand-divider p-8 lg:border-l lg:border-t-0">
             <ShieldCheck className="h-14 w-14 shrink-0 text-brand-blue" strokeWidth={1.5} />
             <div>
               <p className="text-xl font-bold leading-tight text-brand-ink">Trusted by Retailers Nationwide</p>

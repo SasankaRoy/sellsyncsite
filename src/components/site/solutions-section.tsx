@@ -39,7 +39,7 @@ function SoftwareMockup() {
   return (
     <div className="relative mx-auto w-full max-w-[560px] pb-[14%] pr-[6%]">
       <div className="overflow-hidden rounded-xl border border-brand-line bg-white shadow-[0_24px_50px_-20px_rgba(7,28,53,0.45)]">
-        <div className="flex items-center gap-1.5 border-b border-brand-line bg-brand-soft px-3 py-2">
+        <div className="flex items-center gap-1.5 border-b border-brand-divider bg-brand-soft px-3 py-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />

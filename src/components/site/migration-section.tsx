@@ -106,7 +106,7 @@ function ImportPreview() {
       </div>
 
       {/* Tabs */}
-      <div role="tablist" aria-label="Sample import file" className="flex gap-1 border-b border-brand-line bg-brand-soft px-3 pt-2">
+      <div role="tablist" aria-label="Sample import file" className="flex gap-1 border-b border-brand-divider bg-brand-soft px-3 pt-2">
         {(Object.keys(SAMPLE) as Tab[]).map((t) => (
           <button
             key={t}
@@ -127,7 +127,7 @@ function ImportPreview() {
       </div>
 
       {/* Field mapping */}
-      <div className="border-b border-brand-line px-4 py-3 sm:px-5">
+      <div className="border-b border-brand-divider px-4 py-3 sm:px-5">
         <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-muted">Field mapping</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {data.mapping.map(([from, to]) => (
@@ -160,7 +160,7 @@ function ImportPreview() {
               <tr
                 key={i}
                 className={cn(
-                  "border-t border-brand-line",
+                  "border-t border-brand-divider",
                   r.status === "duplicate" && "bg-amber-50/40",
                   r.status === "rejected" && "bg-red-50/40",
                 )}
@@ -182,7 +182,7 @@ function ImportPreview() {
       </div>
 
       {/* Summary */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-line bg-brand-soft px-4 py-3 text-[12px] sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-divider bg-brand-soft px-4 py-3 text-[12px] sm:px-5">
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-brand-muted">
           <span className="inline-flex items-center gap-1">
             <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden /> {counts.ok} ready

@@ -120,14 +120,14 @@ export function Footer() {
         ))}
       </motion.div>
 
-      <div className="border-t border-white/15">
+      <div className="border-t border-white/45">
         <div className="brand-container flex flex-col items-center justify-between gap-3 pb-24 pt-5 md:flex-row md:pb-5">
           <p className="text-[14px] text-white/80">&copy; {new Date().getFullYear()} SellSync. All rights reserved.</p>
           <nav aria-label="Legal" className="flex items-center text-[14px]">
             <Link to="/privacy-policy" className="pr-5 text-white/80 transition-colors hover:text-white">
               Privacy Policy
             </Link>
-            <span aria-hidden="true" className="h-4 w-px bg-white/40" />
+            <span aria-hidden="true" className="h-4 w-px bg-white/90" />
             <Link to="/terms-of-service" className="pl-5 text-white/80 transition-colors hover:text-white">
               Terms of Service
             </Link>

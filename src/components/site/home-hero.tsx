@@ -421,7 +421,7 @@ export function HomeHighlights() {
             </ul>
           </div>
 
-          <div className="flex items-center gap-5 border-t border-brand-line pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+          <div className="flex items-center gap-5 border-t border-brand-divider pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <ShieldCheck className="h-16 w-16 shrink-0 text-brand-blue" strokeWidth={1.75} />
             <div>
               <p className="text-[22px] font-extrabold leading-tight text-brand-ink">

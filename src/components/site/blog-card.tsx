@@ -20,7 +20,7 @@ export function BlogImage({ post, className }: { post: BlogPost; className?: str
 export function BlogCard({ post }: { post: BlogPost }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_14px_34px_-26px_rgba(7,28,53,0.45)] transition-all hover:-translate-y-0.5 hover:border-brand-blue/50 hover:shadow-[0_24px_50px_-30px_rgba(7,28,53,0.5)]">
-      <BlogImage post={post} className="h-48 border-b border-brand-line" />
+      <BlogImage post={post} className="h-48 border-b border-brand-divider" />
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center gap-2 text-[13px] text-brand-muted">
           <span className={cn("rounded-full px-2.5 py-0.5 text-[12px] font-bold uppercase tracking-wide", CATEGORY_STYLE[post.category])}>

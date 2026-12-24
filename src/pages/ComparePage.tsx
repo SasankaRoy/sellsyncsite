@@ -89,17 +89,17 @@ export default function ComparePage() {
                 <caption className="sr-only">SellSync compared with other POS systems</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className="sticky left-0 z-10 w-[220px] border-b border-brand-line bg-brand-navy p-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-white/70">
+                    <th scope="col" className="sticky left-0 z-10 w-[220px] border-b border-brand-divider bg-brand-navy p-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-white/70">
                       Feature
                     </th>
-                    <th scope="col" className="border-b border-brand-line bg-brand-navy p-4 text-base font-extrabold text-white">
+                    <th scope="col" className="border-b border-brand-divider bg-brand-navy p-4 text-base font-extrabold text-white">
                       <span className="inline-flex items-center gap-2">
                         <span className="h-2.5 w-2.5 rounded-full bg-brand-orange" aria-hidden />
                         SellSync
                       </span>
                     </th>
                     {COMPETITORS.map((c) => (
-                      <th key={c.slug} scope="col" className="border-b border-brand-line bg-brand-navy p-4 text-[15px] font-bold text-white">
+                      <th key={c.slug} scope="col" className="border-b border-brand-divider bg-brand-navy p-4 text-[15px] font-bold text-white">
                         <Link to={`/compare/${c.slug}`} className="hover:text-brand-sky">
                           {c.name}
                         </Link>
@@ -110,14 +110,14 @@ export default function ComparePage() {
                 <tbody>
                   {COMPARE_ROWS.map((row, i) => (
                     <tr key={row.key} className={i % 2 ? "bg-brand-soft/60" : "bg-white"}>
-                      <th scope="row" className="sticky left-0 z-[5] border-b border-brand-line bg-inherit p-4 text-[14px] font-semibold text-brand-ink">
+                      <th scope="row" className="sticky left-0 z-[5] border-b border-brand-divider bg-inherit p-4 text-[14px] font-semibold text-brand-ink">
                         {row.label}
                       </th>
-                      <td className="border-b border-brand-line bg-[#FFF6EE] p-4 align-top">
+                      <td className="border-b border-brand-divider bg-[#FFF6EE] p-4 align-top">
                         <StatusCell cell={SELLSYNC_VALUES[row.key]} brand />
                       </td>
                       {COMPETITORS.map((c) => (
-                        <td key={c.slug} className="border-b border-brand-line p-4 align-top">
+                        <td key={c.slug} className="border-b border-brand-divider p-4 align-top">
                           <StatusCell cell={c.values[row.key]} />
                         </td>
                       ))}

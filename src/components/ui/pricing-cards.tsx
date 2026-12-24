@@ -413,7 +413,7 @@ function Pricing({ showHeader = true }: { showHeader?: boolean } = {}) {
 
                         {/* Add-ons (collapsible to keep the card compact) */}
                         {allAddons.length > 0 && (
-                          <div className="mt-6 border-t border-brand-line pt-4">
+                          <div className="mt-6 border-t border-brand-divider pt-4">
                             <button
                               type="button"
                               aria-expanded={addonsOpen}

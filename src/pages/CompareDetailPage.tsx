@@ -112,16 +112,16 @@ export default function CompareDetailPage() {
                 <caption className="sr-only">{`SellSync compared with ${c.name}`}</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className="w-[34%] border-b border-brand-line bg-brand-navy p-5 text-[13px] font-semibold uppercase tracking-[0.08em] text-white/70">
+                    <th scope="col" className="w-[34%] border-b border-brand-divider bg-brand-navy p-5 text-[13px] font-semibold uppercase tracking-[0.08em] text-white/70">
                       Feature
                     </th>
-                    <th scope="col" className="w-[33%] border-b border-brand-line bg-brand-navy p-5 text-lg font-extrabold text-white">
+                    <th scope="col" className="w-[33%] border-b border-brand-divider bg-brand-navy p-5 text-lg font-extrabold text-white">
                       <span className="inline-flex items-center gap-2">
                         <span className="h-2.5 w-2.5 rounded-full bg-brand-orange" aria-hidden />
                         SellSync
                       </span>
                     </th>
-                    <th scope="col" className="border-b border-brand-line bg-brand-navy p-5 text-lg font-bold text-white">
+                    <th scope="col" className="border-b border-brand-divider bg-brand-navy p-5 text-lg font-bold text-white">
                       {c.name}
                     </th>
                   </tr>
@@ -129,13 +129,13 @@ export default function CompareDetailPage() {
                 <tbody>
                   {COMPARE_ROWS.map((row, i) => (
                     <tr key={row.key} className={i % 2 ? "bg-brand-soft/60" : "bg-white"}>
-                      <th scope="row" className="border-b border-brand-line p-5 text-[15px] font-semibold text-brand-ink">
+                      <th scope="row" className="border-b border-brand-divider p-5 text-[15px] font-semibold text-brand-ink">
                         {row.label}
                       </th>
-                      <td className="border-b border-brand-line bg-[#FFF6EE] p-5 align-top">
+                      <td className="border-b border-brand-divider bg-[#FFF6EE] p-5 align-top">
                         <StatusCell cell={SELLSYNC_VALUES[row.key]} brand />
                       </td>
-                      <td className="border-b border-brand-line p-5 align-top">
+                      <td className="border-b border-brand-divider p-5 align-top">
                         <StatusCell cell={c.values[row.key]} />
                       </td>
                     </tr>

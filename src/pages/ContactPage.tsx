@@ -45,7 +45,7 @@ export default function ContactPage() {
         secondaryAction={{ label: "Browse FAQs", to: "/faq" }}
       />
 
-      <section className="border-b border-brand-line bg-brand-soft py-12 md:py-16">
+      <section className="border-b border-brand-divider bg-brand-soft py-12 md:py-16">
         <div className="brand-container grid grid-cols-1 gap-6 md:grid-cols-3">
           {OPTIONS.map(({ icon: Icon, title, text, link }, index) => (
             <motion.div

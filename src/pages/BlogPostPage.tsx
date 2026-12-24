@@ -103,7 +103,7 @@ export default function BlogPostPage() {
                   <ListOrdered className="h-4 w-4 text-brand-blue" aria-hidden />
                   In this article
                 </p>
-                <ol className="mt-4 space-y-1 border-l-2 border-brand-line">
+                <ol className="mt-4 space-y-1 border-l-2 border-brand-divider">
                   {post.sections.map((s) => (
                     <li key={s.heading}>
                       <a

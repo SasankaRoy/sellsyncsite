@@ -366,7 +366,7 @@ export default function VideoTutorialsPage() {
             {/* Playlist */}
             <aside aria-label="Video playlist" className="lg:sticky lg:top-28 lg:self-start">
               <div className="overflow-hidden rounded-2xl border border-brand-line bg-white">
-                <div className="flex items-center justify-between border-b border-brand-line px-5 py-4">
+                <div className="flex items-center justify-between border-b border-brand-divider px-5 py-4">
                   <p className="flex items-center gap-2 font-semibold text-brand-navy">
                     <ListVideo className="h-5 w-5 text-brand-blue" aria-hidden />
                     Playlist

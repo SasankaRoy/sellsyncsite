@@ -216,7 +216,7 @@ function DirectoryCard({
             <p className="mt-1.5 text-[15px] leading-relaxed text-brand-muted">{feature.text}</p>
           </div>
         </div>
-        <ul className={cn("mt-5 flex-1 content-start gap-x-6 gap-y-2 border-t border-brand-line pt-4", wide ? cn("grid sm:grid-cols-2", detailed && "gap-y-4") : "space-y-2")}>
+        <ul className={cn("mt-5 flex-1 content-start gap-x-6 gap-y-2 border-t border-brand-divider pt-4", wide ? cn("grid sm:grid-cols-2", detailed && "gap-y-4") : "space-y-2")}>
           {feature.capabilities.slice(0, wide && !span ? 4 : 2).map((c) => (
             <li key={c.title} className="flex items-start gap-2 text-[14px] font-medium text-brand-ink">
               <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-sky/15 text-brand-blue">
@@ -276,7 +276,7 @@ function DirectoryGroup({ group, flip }: { group: FeatureGroup; flip: boolean })
                 className="w-full max-w-[380px] drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)]"
               />
             </div>
-            <div className="relative flex items-center justify-between border-t border-white/10 px-6 py-4 text-[14px] sm:px-8">
+            <div className="relative flex items-center justify-between border-t border-white/40 px-6 py-4 text-[14px] sm:px-8">
               <span className="text-white/70">
                 <span className="text-xl font-extrabold text-white">{features.length}</span> features in this group
               </span>
